@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkında</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      padding-top: 80px;
+      background-color: #f4f4f9;
+      color: #333;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      background-color: #4caf50;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .hamburger {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 20px;
+      z-index: 1001; /* Menü düğmesi her şeyin üstünde */
+    }
+    .hamburger div {
+      background-color: #fff;
+      height: 4px;
+      width: 100%;
+    }
+    .logo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 80px;
+      height: auto;
+    }
+    .menu {
+      display: none;
+      flex-direction: column;
+      background-color: #f8f9fa;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+      padding: 1rem;
+      position: absolute;
+      top: 50px;
+      right: 10px;
+      border: 1px solid #ddd;
+      z-index: 1000; /* Menü üstte */
+    }
+    .menu.active {
+      display: flex; 
+    }
+    .dark-mode {
+       background-color: #000; /* Sayfa arka planını siyah yapar */
+       color: #e0e0e0; /* Metin rengini açık gri yapar */
+       transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .dark-mode section {
+      background: linear-gradient(145deg, #1f1f1f, #292929);
+      border: 2px solid #bb86fc;
+      box-shadow: 0 4px 10px rgba(187, 134, 252, 0.6);
+      color: #1f1f1f;
+      border-radius: 10px;
+      padding: 30px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode header {
+      background-color: #3700b3;
+    }
+
+    .dark-mode .menu {
+      background-color: #1e1e1e;
+      color: #ffffff;
+    }
+    .about-section {
+      padding: 40px;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .steps-section {
+      padding: 40px;
+      background-color: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .steps-section + .steps-section {
+      margin-top: 3rem;
+    }
+    .dark-mode section ol, .dark-mode section ul {
+      padding-left: 20px;
+      color: #e0e0e0;
+    }
+    .dark-mode section li {
+      margin-bottom: 10px;
+    }
+    form {
+      display: block;
+    }
+    label {
+      font-size: 1rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #343a40;
+      display: block;
+    }
+    input, textarea {
+      width: 50%;
+      max-width: 600px;
+      margin-bottom: 0.5rem;
+      padding: 0.75rem;
+      font-size: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    input:invalid, textarea:invalid {
+      border-color: #dc3545;
+    }
+    input:valid, textarea:valid {
+      border-color: #28a745;
+    }
+    .error-message {
+      color: #dc3545;
+      font-size: 0.875rem;
+      margin-top: -1.5rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .error-message.show {
+      display: block;
+    }
+    .success-message {
+      color: #28a745;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      border-radius: 5px;
+      display: none;
+    }
+    .success-message.show {
+      display: block;
+    }
+    .dark-mode .error-message {
+      color: #ff6b6b;
+    }
+    .dark-mode .success-message {
+      color: #51cf66;
+      background-color: #1e3a1e;
+      border-color: #2d5a2d;
+    }
+    button[type="submit"] {
+      background-color: #03dac6;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button[type="submit"]:hover {
+      background-color: #018786;
+      transform: scale(1.05);
+    }
+    .dark-mode label {
+      color: #bb86fc;
+    }
+    .dark-mode input, .dark-mode textarea {
+      background-color: #1e1e1e;
+      color: #ffffff;
+      border: 1px solid #444;
+    }
+    .dark-mode button[type="submit"] {
+      background-color: #bb86fc;
+    }
+    .dark-mode button[type="submit"]:hover {
+      background-color: #3700b3;
+    }
+    .dark-mode .about-section {
+      background: linear-gradient(145deg, #1f1f1f, #292929);
+      border: 2px solid #bb86fc;
+      box-shadow: 0 4px 10px rgba(187, 134, 252, 0.6);
+      color: #e0e0e0;
+      transition: all 0.3s ease;
+    }
+
+    .dark-mode section h2 {
+      color: #bb86fc;
+      background: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .dark-mode section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #e0e0e0;
+      text-shadow: none;
+    }
+    .dark-mode section li {
+      color: #e0e0e0;
+      line-height: 1.8;
+    }
+    .dark-mode section strong {
+      color: #bb86fc;
+    }
+
+    /* Hover efektleri */
+    .dark-mode section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 6px 15px rgba(187, 134, 252, 0.8);
+    }
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+      width: 100%;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    .footer-section {
+      width: 100%;
+      text-align: center;
+    }
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .social-links a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    .social-links a.twitter:hover {
+      background-color: #1DA1F2;
+    }
+    .social-links a.facebook:hover {
+      background-color: #1877F2;
+    }
+    .social-links a.linkedin:hover {
+      background-color: #0077B5;
+    }
+    .social-links a.instagram:hover {
+      background-color: #E4405F;
+    }
+    .email-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .email-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    .email-links a:hover {
+      color: #03dac6;
+      text-decoration: underline;
+    }
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+    }
+    .dark-mode footer {
+      background-color: #1a1a1a;
+      border-top: 2px solid #bb86fc;
+    }
+    .dark-mode .social-links a {
+      background-color: rgba(187, 134, 252, 0.1);
+      border: 1px solid rgba(187, 134, 252, 0.3);
+    }
+    .dark-mode .social-links a:hover {
+      background-color: rgba(187, 134, 252, 0.3);
+      border-color: #bb86fc;
+    }
+    .dark-mode .email-links a:hover {
+      color: #bb86fc;
+    }
+    .dark-mode .copyright {
+      border-top-color: rgba(187, 134, 252, 0.3);
+    }
+  </style>
+</head>
+<body class="hakkinda-page">
+    <header class="hero-header">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <nav class="top-nav">
+          <div class="nav-container">
+            <div class="brand">MyTHra The‑Platform</div>
+            <div class="nav-links">
+              <a href="home.html">Anasayfa</a>
+              <a href="hakkinda.html" class="active">Hakkında</a>
+              <a href="blog.html">Blog</a>
+              <a href="örnekler.html">Kaynaklar/Araçlar</a>
+              <a href="login.html">Giriş Yap</a>
+              <a href="uygulama.html" class="nav-cta-button">Uygulama Oluştur</a>
+            </div>
+            <button id="dark-mode-toggle" class="toggle" aria-label="Tema değiştir" aria-pressed="false">
+              <span class="i-sun">☀️</span>
+              <span class="i-moon">🌙</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+  <main class="container mt-5">
+    <section class="about-section">
+      <h2>Biz Kimiz?</h2>
+      <p>Merhaba! Biz Tuğba ERTAN, Hatice YILDIZ ve Mikail İSLAMOV 3 kişilik bir mobil uygulama geliştirme ekibiyiz. Teknolojiye olan ilgimiz ve problem çözme becerimizle, insanların hayatını kolaylaştıran yazılımlar geliştirmeyi hedefliyoruz. Mobil uygulama geliştirme üzerine çalışıyor, aynı zamanda bu alanda içerik üretiyoruz.</p>
+      <p>Hedefimiz, kullanıcı dostu ve yenilikçi uygulamalar geliştirerek, dijital dünyada fark yaratmak. Eğer bizimle iletişime geçmek isterseniz, "Bizimle İletişime Geçin" bölümünü ziyaret edebilirsiniz!</p>
+    </section>
+    
+    <section class="steps-section">
+      <h2>Mobil Uygulama Nasıl Geliştirilir?</h2>
+      <ol>
+        <li><strong>Fikir Belirleme:</strong> Uygulamanızın amacını ve hedef kitlesini belirleyin.</li>
+        <li><strong>Planlama:</strong> Gereksinimlerinizi ve tasarımı detaylıca planlayın. Wireframe ve mockup oluşturabilirsiniz.</li>
+        <li><strong>Geliştirme Ortamı Seçimi:</strong> Android için Android Studio, iOS için Xcode veya her ikisi için Flutter ya da React Native gibi platformları tercih edin.</li>
+        <li><strong>Kodlama:</strong> Tasarımı ve işlevselliği kodlayarak uygulamanızı geliştirin.</li>
+        <li><strong>Test:</strong> Uygulamanızı hatalar ve kullanıcı deneyimi açısından test edin.</li>
+        <li><strong>Yayınlama:</strong> Google Play Store ve Apple App Store gibi platformlarda uygulamanızı yayınlayın.</li>
+        <li><strong>Güncelleme ve İyileştirme:</strong> Kullanıcı geri bildirimlerine göre uygulamanızı güncel tutun.</li>
+      </ol>
+    </section>
+
+    <section class="steps-section" id="iletisim">
+      <h2>Bizimle İletişime Geçin</h2>
+      <div id="successMessage" class="success-message">
+        Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.
+      </div>
+      <form id="contactForm">
+        <div>
+          <label for="name">Adınız: <span style="color: red;">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Adınızı girin" required>
+          <div class="error-message" id="nameError">Lütfen adınızı girin.</div>
+        </div>
+        <div class="mb-3">
+          <label for="email">E-posta: <span style="color: red;">*</span></label>
+          <input type="email" id="email" name="email" placeholder="E-posta adresinizi girin" required>
+          <div class="error-message" id="emailError">Lütfen geçerli bir e-posta adresi girin.</div>
+        </div>
+        <div class="mb-3">
+          <label for="message">Mesajınız: <span style="color: red;">*</span></label>
+          <textarea id="message" name="message" placeholder="Mesajınızı yazın" rows="5" required></textarea>
+          <div class="error-message" id="messageError">Lütfen mesajınızı yazın.</div>
+        </div>
+        <button type="submit">Gönder</button>
+      </form>
+    </section>
+    
+      
+  
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Bizi Takip Edin</h3>
+        <div class="social-links">
+          <a href="https://twitter.com" target="_blank" class="twitter" title="Twitter">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+            </svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="facebook" title="Facebook">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="linkedin" title="LinkedIn">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="instagram" title="Instagram">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <div class="email-links">
+          <a href="mailto:hylldlz2131@gmail.com">hylldlz2131@gmail.com</a>
+          <a href="mailto:tugbaertan00@gmail.com">tugbaertan00@gmail.com</a>
+          <a href="mailto:islamovmikayil9@gmail.com">islamovmikayil9@gmail.com</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p style="text-align: center;">© 2025 Mobil Uygulama Geliştirme. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const hamburger = document.getElementById("hamburger");
+      const menu = document.getElementById("menu");
+      const darkModeToggle = document.getElementById("dark-mode-toggle");
+      const body = document.body;
+
+      hamburger.addEventListener("click", () => {
+        menu.classList.toggle("active");
+      });
+
+      const darkMode = localStorage.getItem("darkMode");
+      if (darkMode === "enabled") {
+        body.classList.add("dark-mode");
+        darkModeToggle.textContent = "☀️";
+      } else {
+        darkModeToggle.textContent = "🌙";
+      }
+
+      darkModeToggle.addEventListener("click", () => {
+        body.classList.toggle("dark-mode");
+        const isDarkMode = body.classList.contains("dark-mode");
+        localStorage.setItem("darkMode", isDarkMode ? "enabled" : "disabled");
+        darkModeToggle.textContent = isDarkMode ? "☀️" : "🌙";
+      });
+
+      // Form validasyonu ve gönderimi
+      const contactForm = document.getElementById("contactForm");
+      const nameInput = document.getElementById("name");
+      const emailInput = document.getElementById("email");
+      const messageInput = document.getElementById("message");
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const messageError = document.getElementById("messageError");
+      const successMessage = document.getElementById("successMessage");
+
+      // E-posta validasyon fonksiyonu
+      function validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+
+      // Gerçek zamanlı validasyon
+      emailInput.addEventListener("blur", function() {
+        if (this.value && !validateEmail(this.value)) {
+          emailError.classList.add("show");
+          this.style.borderColor = "#dc3545";
+        } else {
+          emailError.classList.remove("show");
+          if (this.value) {
+            this.style.borderColor = "#28a745";
+          } else {
+            this.style.borderColor = "#ddd";
+          }
+        }
+      });
+
+      emailInput.addEventListener("input", function() {
+        if (this.value && validateEmail(this.value)) {
+          emailError.classList.remove("show");
+          this.style.borderColor = "#28a745";
+        } else if (this.value) {
+          emailError.classList.add("show");
+          this.style.borderColor = "#dc3545";
+        } else {
+          emailError.classList.remove("show");
+          this.style.borderColor = "#ddd";
+        }
+      });
+
+      nameInput.addEventListener("blur", function() {
+        if (!this.value.trim()) {
+          nameError.classList.add("show");
+          this.style.borderColor = "#dc3545";
+        } else {
+          nameError.classList.remove("show");
+          this.style.borderColor = "#28a745";
+        }
+      });
+
+      nameInput.addEventListener("input", function() {
+        if (this.value.trim()) {
+          nameError.classList.remove("show");
+          this.style.borderColor = "#28a745";
+        } else {
+          this.style.borderColor = "#ddd";
+        }
+      });
+
+      messageInput.addEventListener("blur", function() {
+        if (!this.value.trim()) {
+          messageError.classList.add("show");
+          this.style.borderColor = "#dc3545";
+        } else {
+          messageError.classList.remove("show");
+          this.style.borderColor = "#28a745";
+        }
+      });
+
+      messageInput.addEventListener("input", function() {
+        if (this.value.trim()) {
+          messageError.classList.remove("show");
+          this.style.borderColor = "#28a745";
+        } else {
+          this.style.borderColor = "#ddd";
+        }
+      });
+
+      // Form gönderimi
+      contactForm.addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        // Tüm hata mesajlarını gizle
+        nameError.classList.remove("show");
+        emailError.classList.remove("show");
+        messageError.classList.remove("show");
+        successMessage.classList.remove("show");
+
+        let isValid = true;
+
+        // Ad kontrolü
+        if (!nameInput.value.trim()) {
+          nameError.classList.add("show");
+          nameInput.style.borderColor = "#dc3545";
+          isValid = false;
+        } else {
+          nameInput.style.borderColor = "#28a745";
+        }
+
+        // E-posta kontrolü
+        if (!emailInput.value.trim()) {
+          emailError.classList.add("show");
+          emailError.textContent = "Lütfen e-posta adresinizi girin.";
+          emailInput.style.borderColor = "#dc3545";
+          isValid = false;
+        } else if (!validateEmail(emailInput.value)) {
+          emailError.classList.add("show");
+          emailError.textContent = "Lütfen geçerli bir e-posta adresi girin.";
+          emailInput.style.borderColor = "#dc3545";
+          isValid = false;
+        } else {
+          emailInput.style.borderColor = "#28a745";
+        }
+
+        // Mesaj kontrolü
+        if (!messageInput.value.trim()) {
+          messageError.classList.add("show");
+          messageInput.style.borderColor = "#dc3545";
+          isValid = false;
+        } else {
+          messageInput.style.borderColor = "#28a745";
+        }
+
+        // Form geçerliyse e-posta gönder
+        if (isValid) {
+          const subject = encodeURIComponent("İletişim Formu - " + nameInput.value);
+          const body = encodeURIComponent(
+            "Ad: " + nameInput.value + "\n\n" +
+            "E-posta: " + emailInput.value + "\n\n" +
+            "Mesaj:\n" + messageInput.value
+          );
+          const mailtoLink = "mailto:tugbaertan00@gmail.com?subject=" + subject + "&body=" + body;
+          
+          // Mailto linkini aç
+          window.location.href = mailtoLink;
+          
+          // Başarı mesajını göster
+          successMessage.classList.add("show");
+          
+          // Formu temizle
+          contactForm.reset();
+          
+          // Border renklerini sıfırla
+          nameInput.style.borderColor = "#ddd";
+          emailInput.style.borderColor = "#ddd";
+          messageInput.style.borderColor = "#ddd";
+          
+          // 5 saniye sonra başarı mesajını gizle
+          setTimeout(function() {
+            successMessage.classList.remove("show");
+          }, 5000);
+        } else {
+          // İlk hatalı alana odaklan
+          if (!nameInput.value.trim()) {
+            nameInput.focus();
+          } else if (!emailInput.value.trim() || !validateEmail(emailInput.value)) {
+            emailInput.focus();
+          } else if (!messageInput.value.trim()) {
+            messageInput.focus();
+          }
+        }
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

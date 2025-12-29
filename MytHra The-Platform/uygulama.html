@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyTHra The‑Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="build-page">
+    <header class="hero-header">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <nav class="top-nav">
+          <div class="nav-container">
+            <div class="brand">MyTHra The‑Platform</div>
+            <div class="nav-links">
+              <a href="home.html">Anasayfa</a>
+              <a href="hakkinda.html">Hakkında</a>
+              <a href="blog.html">Blog</a>
+              <a href="örnekler.html">Kaynaklar/Araçlar</a>
+              <a href="login.html">Giriş Yap</a>
+            </div>
+            <button id="dark-mode-toggle" class="toggle" aria-label="Tema değiştir" aria-pressed="false">
+              <span class="i-sun">☀️</span>
+              <span class="i-moon">🌙</span>
+            </button>
+          </div>
+        </nav>
+        <div class="hero-main">
+          <h1 class="hero-title">Mobil Uygulama Geliştirme</h1>
+          <p class="hero-subtitle">Hayalinizdeki uygulamayı geliştirmek için doğru yerdesiniz!</p>
+          <a href="#build-steps" class="cta-button" id="startBuildBtn">Uygulama Oluştur</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="build-main">
+      <!-- Dekoratif Arka Plan Elemanları -->
+      <div class="bg-decoration">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <div class="bg-circle circle-3"></div>
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+      </div>
+      <!-- Tebrik Mesajı (Sadece son adımda) -->
+      <div id="congratulationsSection" class="congratulations-section" style="display: none;">
+        <div class="congratulations-content">
+          <div class="congratulations-icon">🏆</div>
+          <h2>İlk Uygulamanı Yaptın!</h2>
+          <p>Harika bir iş çıkardın! Artık mobil uygulama geliştirme yolculuğuna başladın. Başarılarının devamını dileriz! 🚀</p>
+          <a href="home.html" class="congratulations-btn">Anasayfaya Dön</a>
+        </div>
+      </div>
+
+      <section class="build-steps step-visible" data-step="1" id="build-steps">
+        <div class="step-marker">1</div>
+        <div class="step-content">
+          <div class="section-header">
+            <p class="kicker">Adım 1</p>
+            <h3>Hangi teknolojiyi kullanacaksınız?</h3>
+          </div>
+          <div class="option-row">
+            <label class="pill">
+              <input type="radio" name="framework" value="flutter" checked>
+              <span>Flutter</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="framework" value="react">
+              <span>React Native</span>
+            </label>
+          </div>
+          <div class="step-actions">
+            <button class="step-next-btn" onclick="goToNextStep(1)">
+              <span>İleri</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="build-steps step-locked" data-step="2">
+        <div class="step-marker locked">2</div>
+        <div class="step-content">
+          <div class="section-header">
+            <p class="kicker">Adım 2</p>
+            <h3>Hangi IDE ile derleyeceksiniz?</h3>
+          </div>
+          <div class="option-row">
+            <label class="pill">
+              <input type="radio" name="ide" value="xcode" checked>
+              <span>Xcode</span>
+            </label>
+            <label class="pill">
+              <input type="radio" name="ide" value="android">
+              <span>Android Studio</span>
+            </label>
+          </div>
+          <div class="step-actions">
+            <button class="step-next-btn" onclick="goToNextStep(2)">
+              <span>İleri</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="build-steps step-locked" data-step="3">
+        <div class="step-marker locked">3</div>
+        <div class="step-content">
+          <div class="section-header">
+            <p class="kicker">Adım 3</p>
+            <h3>Hangi platformlarda çalışacak?</h3>
+          </div>
+          <div class="option-row">
+            <label class="pill">
+              <input type="checkbox" name="platform" value="ios" checked>
+              <span>iOS</span>
+            </label>
+            <label class="pill">
+              <input type="checkbox" name="platform" value="android" checked>
+              <span>Android</span>
+            </label>
+            <label class="pill">
+              <input type="checkbox" name="platform" value="web">
+              <span>Web</span>
+            </label>
+          </div>
+          <div class="step-actions">
+            <button class="step-next-btn" onclick="goToNextStep(3)">
+              <span>İleri</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="build-steps step-locked" data-step="4">
+        <div class="step-marker locked">4</div>
+        <div class="step-content">
+          <div class="section-header">
+            <p class="kicker">Adım 4</p>
+            <h3>Kodunu yaz ve önizle</h3>
+          </div>
+          <div class="split-pane">
+            <div class="code-pane">
+              <div class="pane-header">
+                <span class="pane-icon">💻</span>
+                <span id="codeTitle">main.dart</span>
+              </div>
+              <textarea id="codeEditor" spellcheck="false"></textarea>
+            </div>
+            <div class="preview-pane">
+              <div class="pane-header">
+                <span class="pane-icon">📱</span>
+                <span>Önizleme</span>
+                <span class="preview-status" id="previewStatus">✓ Çalışıyor</span>
+              </div>
+              <div id="codePreview" class="preview-output"></div>
+            </div>
+          </div>
+          <div class="step-actions">
+            <button class="step-next-btn" onclick="goToNextStep(4)">
+              <span>Tamamla</span>
+              <span class="btn-arrow">🎉</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <style>
+      .build-main {
+        position: relative;
+        padding-top: 0;
+        padding-bottom: 80px;
+        background: linear-gradient(180deg, transparent 0%, #f8f9fa 5%);
+      }
+
+      body.dark-mode .build-main {
+        background: linear-gradient(180deg, transparent 0%, #121212 5%);
+      }
+
+      /* Dekoratif Arka Plan Elemanları */
+      .bg-decoration {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+        animation: float 20s infinite ease-in-out;
+      }
+
+      .circle-1 {
+        width: 300px;
+        height: 300px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        top: 10%;
+        left: -100px;
+        animation-delay: 0s;
+      }
+
+      .circle-2 {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, #f59e0b, #f97316);
+        top: 60%;
+        right: -50px;
+        animation-delay: 5s;
+      }
+
+      .circle-3 {
+        width: 250px;
+        height: 250px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        bottom: 10%;
+        left: 10%;
+        animation-delay: 10s;
+      }
+
+      .bg-shape {
+        position: absolute;
+        opacity: 0.08;
+        animation: rotate 30s infinite linear;
+      }
+
+      .shape-1 {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        top: 30%;
+        right: 15%;
+        animation-delay: 0s;
+      }
+
+      .shape-2 {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(45deg, #f59e0b, #f97316);
+        clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        bottom: 20%;
+        right: 30%;
+        animation-delay: 15s;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); }
+        33% { transform: translate(30px, -30px) scale(1.1); }
+        66% { transform: translate(-20px, 20px) scale(0.9); }
+      }
+
+      @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      .build-main {
+        position: relative;
+        z-index: 1;
+      }
+
+      .build-steps {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
+        margin-bottom: 60px;
+        margin-top: 40px;
+        opacity: 0.4;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        pointer-events: none;
+        max-width: 1600px;
+        margin-left: auto;
+        margin-right: auto;
+        width: 95%;
+      }
+
+      .build-steps[data-step="1"] {
+        margin-top: 20px;
+      }
+
+      .build-steps.step-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+
+      .build-steps.step-locked {
+        opacity: 0.3;
+        filter: grayscale(0.5);
+      }
+
+      .step-marker {
+        flex-shrink: 0;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        position: relative;
+        z-index: 2;
+        transition: all 0.5s ease;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .step-marker::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        opacity: 0.3;
+        z-index: -1;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50% { transform: scale(1.2); opacity: 0; }
+      }
+
+      .step-marker.locked {
+        background: linear-gradient(135deg, #cbd5e1 0%, #94a3b8 100%);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-marker.locked::before {
+        content: '🔒';
+        position: absolute;
+        font-size: 0.8rem;
+        opacity: 0.6;
+      }
+
+      .step-content {
+        flex: 1;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.95) 100%);
+        border-radius: 28px;
+        padding: 60px;
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(102, 126, 234, 0.1);
+        backdrop-filter: blur(20px);
+        border: 3px solid rgba(102, 126, 234, 0.15);
+        transition: all 0.5s ease;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+      }
+
+      .step-content::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #f59e0b, #10b981);
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .build-steps.step-visible .step-content {
+        border-color: rgba(102, 126, 234, 0.4);
+        box-shadow: 0 25px 70px rgba(102, 126, 234, 0.25), 0 0 0 1px rgba(102, 126, 234, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .build-steps.step-visible .step-content::before {
+        opacity: 1;
+      }
+
+      .app-name-input {
+        width: 100%;
+        max-width: 400px;
+        padding: 15px 20px;
+        font-size: 1.1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        background: white;
+        transition: all 0.3s ease;
+        margin: 0 auto;
+        display: block;
+      }
+
+      .app-name-input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .build-steps input[type="checkbox"] {
+        margin-right: 8px;
+      }
+
+      .build-steps[data-step="1"] .step-content {
+        background: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(252, 231, 243, 0.95) 50%, rgba(224, 231, 255, 0.95) 100%);
+      }
+
+      .build-steps[data-step="2"] .step-content {
+        background: linear-gradient(135deg, rgba(219, 234, 254, 0.95) 0%, rgba(224, 231, 255, 0.95) 50%, rgba(243, 232, 255, 0.95) 100%);
+      }
+
+      .build-steps[data-step="3"] .step-content {
+        background: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(254, 215, 170, 0.95) 50%, rgba(252, 231, 243, 0.95) 100%);
+      }
+
+      .build-steps[data-step="4"] .step-content {
+        background: linear-gradient(135deg, rgba(224, 231, 255, 0.95) 0%, rgba(221, 214, 254, 0.95) 50%, rgba(199, 210, 254, 0.95) 100%);
+      }
+
+      /* Section Header Büyütme */
+      .build-steps .section-header {
+        margin-bottom: 35px;
+      }
+
+      .build-steps .kicker {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+      }
+
+      .build-steps .section-header h3 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0;
+        line-height: 1.3;
+        color: #1f2937;
+      }
+
+      /* Option Row ve Pill Büyütme */
+      .build-steps .option-row {
+        gap: 18px;
+        margin-top: 25px;
+      }
+
+      .build-steps .pill {
+        padding: 18px 28px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        border: 2px solid #e5e7eb;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        min-height: 60px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .build-steps .pill:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        border-color: #667eea;
+        background: linear-gradient(135deg, #eef2ff 0%, #f3e8ff 100%);
+      }
+
+      .build-steps .pill input[type="radio"]:checked + span,
+      .build-steps .pill input[type="checkbox"]:checked + span {
+        color: #667eea;
+        font-weight: 800;
+      }
+
+      .build-steps .pill input {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+      }
+
+      .step-actions {
+        margin-top: 40px;
+        text-align: center;
+      }
+
+      .step-next-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 20px 50px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 auto;
+        min-height: 60px;
+      }
+
+      .step-next-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      .step-next-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .btn-arrow {
+        font-size: 1.5rem;
+        transition: transform 0.3s ease;
+      }
+
+      .step-next-btn:hover .btn-arrow {
+        transform: translateX(5px);
+      }
+
+      .congratulations-section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 60px 40px;
+        text-align: center;
+        background: linear-gradient(135deg, rgba(254, 243, 199, 0.95) 0%, rgba(224, 231, 255, 0.95) 100%);
+        border-radius: 30px;
+        box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        animation: slideUp 0.8s ease;
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .congratulations-icon {
+        font-size: 5rem;
+        margin-bottom: 20px;
+        animation: bounce 0.6s ease;
+      }
+
+      @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+      }
+
+      .congratulations-content h2 {
+        color: #667eea;
+        margin-bottom: 15px;
+        font-size: 2.5rem;
+      }
+
+      .congratulations-content p {
+        color: #6b7280;
+        font-size: 1.2rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+      }
+
+      .congratulations-btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+        padding: 15px 40px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      .congratulations-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+      }
+
+      body.dark-mode .step-content {
+        background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%);
+        border-color: rgba(187, 134, 252, 0.3);
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .build-steps.step-visible .step-content {
+        border-color: rgba(187, 134, 252, 0.5);
+      }
+
+      body.dark-mode .build-steps .section-header h3 {
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .build-steps .kicker {
+        color: #bb86fc;
+      }
+
+      body.dark-mode .build-steps .pill {
+        background: #1f2937;
+        border-color: #2e3443;
+        color: #e5e7eb;
+      }
+
+      body.dark-mode .build-steps .pill:hover {
+        background: linear-gradient(135deg, rgba(187, 134, 252, 0.1) 0%, rgba(157, 111, 240, 0.1) 100%);
+        border-color: #bb86fc;
+      }
+
+      body.dark-mode .step-marker {
+        background: linear-gradient(135deg, #bb86fc 0%, #9d6ff0 100%);
+        border-color: rgba(187, 134, 252, 0.3);
+      }
+
+      body.dark-mode .code-pane,
+      body.dark-mode .preview-pane {
+        background: rgba(30, 30, 30, 0.95);
+        border-color: rgba(187, 134, 252, 0.3);
+      }
+
+      body.dark-mode .pane-header {
+        background: linear-gradient(135deg, rgba(187, 134, 252, 0.1) 0%, rgba(157, 111, 240, 0.1) 100%);
+        border-bottom-color: rgba(187, 134, 252, 0.3);
+        color: #bb86fc;
+      }
+
+      body.dark-mode #codeEditor {
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .bg-circle {
+        opacity: 0.05;
+      }
+
+      body.dark-mode .bg-shape {
+        opacity: 0.03;
+      }
+
+      /* Split Pane - Yan Yana Düzen */
+      .split-pane {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-top: 30px;
+        width: 100%;
+      }
+
+      .code-pane,
+      .preview-pane {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        border: 3px solid rgba(102, 126, 234, 0.2);
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        overflow: hidden;
+        transition: all 0.3s ease;
+        height: 700px;
+        min-height: 700px;
+        max-height: 800px;
+      }
+
+      .code-pane:hover,
+      .preview-pane:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 50px rgba(102, 126, 234, 0.2);
+        border-color: rgba(102, 126, 234, 0.4);
+      }
+
+      .pane-header {
+        padding: 20px 25px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        border-bottom: 3px solid rgba(102, 126, 234, 0.2);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #667eea;
+      }
+
+      .pane-icon {
+        font-size: 1.8rem;
+      }
+
+      #codeEditor {
+        flex: 1;
+        padding: 25px;
+        border: none;
+        outline: none;
+        resize: none;
+        background: transparent;
+        color: #1f2937;
+        font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        font-size: 16px;
+        line-height: 1.8;
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+      }
+
+      .preview-output {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      body.dark-mode .congratulations-section {
+        background: linear-gradient(135deg, rgba(30, 30, 30, 0.95) 0%, rgba(26, 26, 46, 0.95) 100%);
+      }
+
+      body.dark-mode .congratulations-content h2 {
+        color: #bb86fc;
+      }
+
+      body.dark-mode .congratulations-content p {
+        color: #a0aec0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .build-steps {
+          flex-direction: column;
+          gap: 20px;
+          margin-bottom: 40px;
+        }
+
+        .step-marker {
+          width: 50px;
+          height: 50px;
+          font-size: 1.2rem;
+        }
+
+        .step-content {
+          padding: 40px 25px;
+        }
+
+        .step-marker {
+          width: 70px;
+          height: 70px;
+          font-size: 2rem;
+        }
+
+        .split-pane {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .code-pane,
+        .preview-pane {
+          height: 500px;
+          min-height: 500px;
+          max-height: 500px;
+        }
+
+        .bg-decoration {
+          display: none;
+        }
+      }
+
+      body.dark-mode .app-name-input {
+        background: #2a2a2a;
+        color: #ffffff;
+        border-color: #444;
+      }
+
+      body.dark-mode .app-name-input:focus {
+        border-color: #bb86fc;
+        box-shadow: 0 0 0 3px rgba(187, 134, 252, 0.2);
+      }
+
+      /* Önizleme Stilleri */
+      .preview-status {
+        font-size: 0.85rem;
+        color: #10b981;
+        font-weight: 600;
+      }
+
+      .preview-output {
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        width: 100%;
+      }
+
+      .flutter-preview {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        max-width: 375px;
+        margin: 0 auto;
+      }
+
+      .flutter-appbar {
+        padding: 12px 16px;
+        color: white;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+      }
+
+      .appbar-title {
+        font-size: 1.1rem;
+      }
+
+      .flutter-body {
+        padding: 30px 20px;
+        min-height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .react-preview {
+        border-radius: 8px;
+        min-height: 300px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .react-content {
+        text-align: center;
+        width: 100%;
+      }
+
+      .preview-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+      }
+
+      .preview-text,
+      .preview-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 10px;
+      }
+
+      .preview-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .preview-subtext,
+      .preview-description {
+        font-size: 1rem;
+        color: #999;
+        margin-top: 10px;
+      }
+
+      .preview-error {
+        padding: 20px;
+        background: #fee2e2;
+        color: #dc2626;
+        border-radius: 8px;
+        border: 1px solid #fecaca;
+      }
+
+      body.dark-mode .preview-text,
+      body.dark-mode .preview-title {
+        color: #e0e0e0;
+      }
+
+      body.dark-mode .preview-subtitle {
+        color: #a0aec0;
+      }
+
+      body.dark-mode .preview-subtext,
+      body.dark-mode .preview-description {
+        color: #6b7280;
+      }
+
+      body.dark-mode .preview-error {
+        background: #7f1d1d;
+        color: #fca5a5;
+        border-color: #991b1b;
+      }
+
+      body.dark-mode .encouragement-content,
+      body.dark-mode .congratulations-content {
+        background: #1e1e1e;
+        color: white;
+      }
+
+      body.dark-mode .encouragement-content h2,
+      body.dark-mode .congratulations-content h2 {
+        color: #bb86fc;
+      }
+
+      body.dark-mode .encouragement-content p,
+      body.dark-mode .congratulations-content p {
+        color: #a0aec0;
+      }
+    </style>
+
+    <script>
+      let currentStep = 1;
+      const totalSteps = 4;
+
+      function goToNextStep(step) {
+        if (step < totalSteps) {
+          // Mevcut adımı tamamlandı olarak işaretle
+          const currentSection = document.querySelector(`.build-steps[data-step="${step}"]`);
+          if (currentSection) {
+            currentSection.classList.remove('step-visible');
+            currentSection.classList.add('step-completed');
+          }
+
+          // Sonraki adımı aç
+          const nextStep = step + 1;
+          const nextSection = document.querySelector(`.build-steps[data-step="${nextStep}"]`);
+          
+          if (nextSection) {
+            // Kilitli görünümü kaldır ve görünür yap
+            nextSection.classList.remove('step-locked');
+            nextSection.classList.add('step-visible');
+            
+            // Marker'ı güncelle
+            const nextMarker = nextSection.querySelector('.step-marker');
+            if (nextMarker) {
+              nextMarker.classList.remove('locked');
+            }
+
+            // Smooth scroll ile bir sonraki adıma git
+            setTimeout(() => {
+              nextSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+
+            currentStep = nextStep;
+          }
+        } else {
+          // Son adım - tebrik mesajını göster
+          const currentSection = document.querySelector(`.build-steps[data-step="${step}"]`);
+          if (currentSection) {
+            currentSection.classList.remove('step-visible');
+            currentSection.classList.add('step-completed');
+          }
+          
+          showCongratulations();
+        }
+      }
+
+      // Sayfa yüklendiğinde animasyonları başlat
+      document.addEventListener('DOMContentLoaded', function() {
+        // Dekoratif elemanlar zaten CSS animasyonlarıyla çalışıyor
+      });
+
+      function showCongratulations() {
+        const congratulationsSection = document.getElementById('congratulationsSection');
+        if (congratulationsSection) {
+          congratulationsSection.style.display = 'block';
+          congratulationsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // Kod editörü ve önizleme sistemi
+      (function() {
+        const codeEditor = document.getElementById('codeEditor');
+        const codePreview = document.getElementById('codePreview');
+        const codeTitle = document.getElementById('codeTitle');
+        const previewStatus = document.getElementById('previewStatus');
+        const frameworkRadios = document.querySelectorAll('input[name="framework"]');
+        const ideRadios = document.querySelectorAll('input[name="ide"]');
+
+        let currentFramework = 'flutter';
+
+        const snippets = {
+          flutter: () => `import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'İlk Uygulamam',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('İlk Uygulamam'),
+          backgroundColor: Colors.blue,
+        ),
+        body: const Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.star, size: 64, color: Colors.amber),
+              SizedBox(height: 20),
+              Text(
+                'Merhaba Flutter!',
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 10),
+              Text(
+                'Uygulaman hazır! 🎉',
+                style: TextStyle(fontSize: 16, color: Colors.grey),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+`,
+          react: () => `import React from 'react';
+import { SafeAreaView, Text, View, StyleSheet } from 'react-native';
+
+export default function App() {
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.emoji}>⭐</Text>
+        <Text style={styles.title}>İlk Uygulamam</Text>
+        <Text style={styles.subtitle}>Merhaba React Native!</Text>
+        <Text style={styles.description}>Uygulaman hazır! 🎉</Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  content: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  emoji: {
+    fontSize: 64,
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    marginBottom: 10,
+    color: '#333',
+  },
+  subtitle: {
+    fontSize: 18,
+    marginBottom: 10,
+    color: '#666',
+  },
+  description: {
+    fontSize: 16,
+    color: '#999',
+  },
+});
+`
+        };
+
+        const ideTips = {
+          xcode: '// İpucu: Xcode ile iOS simulator veya gerçek cihazda çalıştırın.\n',
+          android: '// İpucu: Android Studio ile AVD veya USB debug kullanın.\n'
+        };
+
+        // Kod parse edip önizleme oluştur
+        function compileAndPreview(code) {
+          try {
+            const framework = currentFramework;
+            const cleanCode = code.replace(/\/\/.*$/gm, '').trim(); // Yorumları temizle
+            
+            if (framework === 'flutter') {
+              return compileFlutter(cleanCode);
+            } else {
+              return compileReactNative(cleanCode);
+            }
+          } catch (error) {
+            return `<div class="preview-error">⚠️ Derleme Hatası: ${error.message}</div>`;
+          }
+        }
+
+        // Flutter renk haritası
+        const flutterColors = {
+          blue: '#2196F3', red: '#F44336', green: '#4CAF50', purple: '#9C27B0',
+          orange: '#FF9800', yellow: '#FFEB3B', pink: '#E91E63', teal: '#009688',
+          indigo: '#3F51B5', cyan: '#00BCD4', amber: '#FFC107', lime: '#CDDC39',
+          brown: '#795548', grey: '#9E9E9E', black: '#000000', white: '#FFFFFF'
+        };
+
+        // Flutter kodunu parse et ve önizleme oluştur
+        function compileFlutter(code) {
+          let title = 'İlk Uygulamam';
+          let bodyText = 'Merhaba Flutter!';
+          let hasIcon = false;
+          let iconEmoji = '⭐';
+          let backgroundColor = '#ffffff';
+          let appBarColor = '#2196F3';
+          let fontSize = 24;
+          let textColor = '#333';
+          let subText = '';
+          let subTextColor = '#999';
+          let bodyPadding = '40px 20px';
+          let iconSize = 64;
+
+          // AppBar title'ı bul - daha esnek regex
+          const appBarTitleMatch = code.match(/AppBar\s*\([^)]*title:\s*(?:const\s+)?Text\s*\(\s*(?:const\s+)?['"]([^'"]+)['"]/s);
+          if (appBarTitleMatch) {
+            title = appBarTitleMatch[1];
+          }
+
+          // Tüm Text widget'larını bul
+          const textMatches = code.matchAll(/Text\s*\(\s*(?:const\s+)?['"]([^'"]+)['"]/g);
+          const texts = Array.from(textMatches).map(m => m[1]);
+          if (texts.length > 0) {
+            bodyText = texts[0];
+          }
+          if (texts.length > 1) {
+            subText = texts[1];
+          }
+
+          // Icon kontrolü ve emoji mapping
+          const iconMatch = code.match(/Icons\.(\w+)/);
+          if (iconMatch) {
+            hasIcon = true;
+            const iconName = iconMatch[1].toLowerCase();
+            const iconMap = {
+              star: '⭐', home: '🏠', favorite: '❤️', settings: '⚙️',
+              person: '👤', search: '🔍', add: '➕', delete: '🗑️',
+              edit: '✏️', check: '✓', close: '✕', menu: '☰'
+            };
+            iconEmoji = iconMap[iconName] || '⭐';
+          }
+
+          // Icon size
+          const iconSizeMatch = code.match(/Icons\.\w+[^,]*size:\s*(\d+)/);
+          if (iconSizeMatch) {
+            iconSize = parseInt(iconSizeMatch[1]);
+          }
+
+          // AppBar backgroundColor - Colors.xxx formatı (case insensitive)
+          const appBarColorMatch = code.match(/backgroundColor:\s*Colors\.(\w+)/i);
+          if (appBarColorMatch) {
+            const colorName = appBarColorMatch[1].toLowerCase();
+            appBarColor = flutterColors[colorName] || appBarColor;
+          }
+          
+          // AppBar backgroundColor - Colors.xxx[xxx] formatı (Colors.blue.shade500 gibi)
+          const appBarColorShadeMatch = code.match(/backgroundColor:\s*Colors\.(\w+)\.shade\d+/i);
+          if (appBarColorShadeMatch) {
+            const colorName = appBarColorShadeMatch[1].toLowerCase();
+            appBarColor = flutterColors[colorName] || appBarColor;
+          }
+
+          // Scaffold backgroundColor (case insensitive)
+          const scaffoldBgMatch = code.match(/Scaffold\s*\([^)]*backgroundColor:\s*Colors\.(\w+)/is);
+          if (scaffoldBgMatch) {
+            const colorName = scaffoldBgMatch[1].toLowerCase();
+            backgroundColor = flutterColors[colorName] || backgroundColor;
+          }
+          
+          // Scaffold backgroundColor - shade formatı
+          const scaffoldBgShadeMatch = code.match(/Scaffold\s*\([^)]*backgroundColor:\s*Colors\.(\w+)\.shade\d+/is);
+          if (scaffoldBgShadeMatch) {
+            const colorName = scaffoldBgShadeMatch[1].toLowerCase();
+            backgroundColor = flutterColors[colorName] || backgroundColor;
+          }
+
+          // TextStyle fontSize
+          const fontSizeMatch = code.match(/fontSize:\s*(\d+)/);
+          if (fontSizeMatch) {
+            fontSize = parseInt(fontSizeMatch[1]);
+          }
+
+          // TextStyle color (case insensitive, tüm eşleşmeleri bul)
+          const textColorMatches = code.matchAll(/color:\s*Colors\.(\w+)(?:\.shade\d+)?/gi);
+          const colorMatches = Array.from(textColorMatches);
+          if (colorMatches.length > 0) {
+            // İlk Text'in rengi
+            const firstColorName = colorMatches[0][1].toLowerCase();
+            textColor = flutterColors[firstColorName] || textColor;
+          }
+          if (colorMatches.length > 1) {
+            // İkinci Text'in rengi (subtext)
+            const secondColorName = colorMatches[colorMatches.length - 1][1].toLowerCase();
+            subTextColor = flutterColors[secondColorName] || subTextColor;
+          }
+
+          // Padding kontrolü
+          const paddingMatch = code.match(/padding:\s*EdgeInsets\.(?:all|symmetric|only)\([^)]*\)/);
+          if (paddingMatch) {
+            const allMatch = code.match(/EdgeInsets\.all\((\d+)\)/);
+            if (allMatch) {
+              const pad = allMatch[1];
+              bodyPadding = `${pad}px`;
+            }
+            // Symmetric padding
+            const symmetricMatch = code.match(/EdgeInsets\.symmetric\([^)]*vertical:\s*(\d+)[^)]*\)/);
+            if (symmetricMatch) {
+              const pad = symmetricMatch[1];
+              bodyPadding = `${pad}px 20px`;
+            }
+          }
+
+          // Container width/height kontrolü
+          const containerWidthMatch = code.match(/Container\s*\([^)]*width:\s*(\d+)/);
+          const containerHeightMatch = code.match(/Container\s*\([^)]*height:\s*(\d+)/);
+          
+          // SizedBox kontrolü
+          const sizedBoxWidthMatch = code.match(/SizedBox\s*\([^)]*width:\s*(\d+)/);
+          const sizedBoxHeightMatch = code.match(/SizedBox\s*\([^)]*height:\s*(\d+)/);
+          
+          // Body genişliği/yüksekliği için
+          let bodyWidth = '100%';
+          let bodyHeight = 'auto';
+          
+          if (containerWidthMatch) {
+            bodyWidth = `${containerWidthMatch[1]}px`;
+          }
+          if (containerHeightMatch) {
+            bodyHeight = `${containerHeightMatch[1]}px`;
+          }
+
+          return `
+            <div class="flutter-preview">
+              <div class="flutter-appbar" style="background: ${appBarColor};">
+                <span class="appbar-title">${title}</span>
+              </div>
+              <div class="flutter-body" style="background: ${backgroundColor}; padding: ${bodyPadding}; width: ${bodyWidth}; height: ${bodyHeight};">
+                ${hasIcon ? `<div class="preview-icon" style="font-size: ${iconSize}px;">${iconEmoji}</div>` : ''}
+                <div class="preview-text" style="font-size: ${fontSize}px; color: ${textColor};">${bodyText}</div>
+                ${subText ? `<div class="preview-subtext" style="color: ${subTextColor};">${subText}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // React Native kodunu parse et ve önizleme oluştur
+        function compileReactNative(code) {
+          let title = 'İlk Uygulamam';
+          let subtitle = 'Merhaba React Native!';
+          let description = '';
+          let backgroundColor = '#f5f5f5';
+          let titleColor = '#333';
+          let subtitleColor = '#666';
+          let descColor = '#999';
+          let titleSize = 24;
+          let subtitleSize = 18;
+          let descSize = 16;
+          let emojiSize = 64;
+          let padding = 20;
+
+          // Text içeriklerini bul - JSX'teki Text component'lerinden
+          const textMatches = code.matchAll(/<Text[^>]*>([^<]+)<\/Text>/g);
+          const texts = Array.from(textMatches).map(m => m[1].trim());
+          if (texts.length > 0) {
+            // Emoji kontrolü
+            if (texts[0].match(/[⭐🎉❤️🏠⚙️👤🔍➕🗑️✏️✓✕☰]/)) {
+              // İlk emoji ise atla
+            } else {
+              title = texts[0];
+            }
+          }
+          if (texts.length > 1) {
+            subtitle = texts[1];
+          }
+          if (texts.length > 2) {
+            description = texts[2];
+          }
+
+          // StyleSheet'ten değerleri bul
+          // Container backgroundColor
+          const containerBgMatch = code.match(/container:\s*\{[^}]*backgroundColor:\s*['"]([^'"]+)['"]/s);
+          if (containerBgMatch) {
+            backgroundColor = containerBgMatch[1];
+          }
+
+          // Title style
+          const titleStyleMatch = code.match(/title:\s*\{[^}]*\}/s);
+          if (titleStyleMatch) {
+            const titleStyle = titleStyleMatch[0];
+            const titleColorMatch = titleStyle.match(/color:\s*['"]([^'"]+)['"]/);
+            if (titleColorMatch) {
+              titleColor = titleColorMatch[1];
+            }
+            const titleSizeMatch = titleStyle.match(/fontSize:\s*(\d+)/);
+            if (titleSizeMatch) {
+              titleSize = parseInt(titleSizeMatch[1]);
+            }
+          }
+
+          // Subtitle style
+          const subtitleStyleMatch = code.match(/subtitle:\s*\{[^}]*\}/s);
+          if (subtitleStyleMatch) {
+            const subtitleStyle = subtitleStyleMatch[0];
+            const subtitleColorMatch = subtitleStyle.match(/color:\s*['"]([^'"]+)['"]/);
+            if (subtitleColorMatch) {
+              subtitleColor = subtitleColorMatch[1];
+            }
+            const subtitleSizeMatch = subtitleStyle.match(/fontSize:\s*(\d+)/);
+            if (subtitleSizeMatch) {
+              subtitleSize = parseInt(subtitleSizeMatch[1]);
+            }
+          }
+
+          // Description style
+          const descStyleMatch = code.match(/description:\s*\{[^}]*\}/s);
+          if (descStyleMatch) {
+            const descStyle = descStyleMatch[0];
+            const descColorMatch = descStyle.match(/color:\s*['"]([^'"]+)['"]/);
+            if (descColorMatch) {
+              descColor = descColorMatch[1];
+            }
+            const descSizeMatch = descStyle.match(/fontSize:\s*(\d+)/);
+            if (descSizeMatch) {
+              descSize = parseInt(descSizeMatch[1]);
+            }
+          }
+
+          // Emoji style
+          const emojiStyleMatch = code.match(/emoji:\s*\{[^}]*\}/s);
+          if (emojiStyleMatch) {
+            const emojiStyle = emojiStyleMatch[0];
+            const emojiSizeMatch = emojiStyle.match(/fontSize:\s*(\d+)/);
+            if (emojiSizeMatch) {
+              emojiSize = parseInt(emojiSizeMatch[1]);
+            }
+          }
+
+          // Content padding
+          const contentStyleMatch = code.match(/content:\s*\{[^}]*\}/s);
+          if (contentStyleMatch) {
+            const contentStyle = contentStyleMatch[0];
+            const paddingMatch = contentStyle.match(/padding:\s*(\d+)/);
+            if (paddingMatch) {
+              padding = parseInt(paddingMatch[1]);
+            }
+          }
+
+          // Container width/height
+          const containerStyleMatch = code.match(/container:\s*\{[^}]*\}/s);
+          if (containerStyleMatch) {
+            const containerStyle = containerStyleMatch[0];
+            const widthMatch = containerStyle.match(/width:\s*(\d+)/);
+            const heightMatch = containerStyle.match(/height:\s*(\d+)/);
+            if (widthMatch) {
+              // Width'i backgroundColor'dan sonra uygula
+            }
+            if (heightMatch) {
+              // Height'i backgroundColor'dan sonra uygula
+            }
+          }
+
+          // Emoji'yi bul
+          let emoji = '⭐';
+          const emojiMatch = code.match(/<Text[^>]*>([⭐🎉❤️🏠⚙️👤🔍➕🗑️✏️✓✕☰])<\/Text>/);
+          if (emojiMatch) {
+            emoji = emojiMatch[1];
+          }
+
+          return `
+            <div class="react-preview" style="background: ${backgroundColor};">
+              <div class="react-content" style="padding: ${padding}px;">
+                <div class="preview-icon" style="font-size: ${emojiSize}px;">${emoji}</div>
+                <div class="preview-title" style="font-size: ${titleSize}px; color: ${titleColor};">${title}</div>
+                <div class="preview-subtitle" style="font-size: ${subtitleSize}px; color: ${subtitleColor};">${subtitle}</div>
+                ${description ? `<div class="preview-description" style="font-size: ${descSize}px; color: ${descColor};">${description}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        function updateSnippet() {
+          const framework = document.querySelector('input[name="framework"]:checked')?.value || 'flutter';
+          const ide = document.querySelector('input[name="ide"]:checked')?.value || 'xcode';
+          
+          currentFramework = framework;
+          
+          codeTitle.textContent = framework === 'flutter' ? 'main.dart' : 'App.js';
+          const baseCode = snippets[framework]();
+          codeEditor.value = ideTips[ide] + baseCode;
+          
+          // Önizlemeyi güncelle
+          updatePreview();
+        }
+
+        function updatePreview() {
+          const code = codeEditor.value.replace(/\/\/.*$/gm, '').trim();
+          const preview = compileAndPreview(code);
+          codePreview.innerHTML = preview;
+          
+          // Status güncelle
+          if (preview.includes('error')) {
+            previewStatus.textContent = '⚠️ Hata';
+            previewStatus.style.color = '#ef4444';
+          } else {
+            previewStatus.textContent = '✓ Çalışıyor';
+            previewStatus.style.color = '#10b981';
+          }
+        }
+
+        frameworkRadios.forEach(r => {
+          r.addEventListener('change', () => {
+            updateSnippet();
+          });
+        });
+
+        ideRadios.forEach(r => {
+          r.addEventListener('change', updateSnippet);
+        });
+
+        // Gerçek zamanlı kod editörü güncellemesi
+        if (codeEditor) {
+          codeEditor.addEventListener('input', () => {
+            updatePreview();
+          });
+        }
+
+        // İlk yükleme
+        updateSnippet();
+      })();
+
+      const startBtn = document.getElementById('startBuildBtn');
+      const buildSteps = document.getElementById('build-steps');
+      if (startBtn && buildSteps) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          buildSteps.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      // Dark mode toggle
+      const darkModeToggle = document.getElementById('dark-mode-toggle');
+      const body = document.body;
+      
+      if (darkModeToggle) {
+        const darkMode = localStorage.getItem('darkMode');
+        if (darkMode === 'enabled') {
+          body.classList.add('dark-mode');
+        }
+        
+        darkModeToggle.addEventListener('click', function() {
+          body.classList.toggle('dark-mode');
+          const isDarkMode = body.classList.contains('dark-mode');
+          
+          if (isDarkMode) {
+            localStorage.setItem('darkMode', 'enabled');
+          } else {
+            localStorage.setItem('darkMode', 'disabled');
+          }
+        });
+      }
+    </script>

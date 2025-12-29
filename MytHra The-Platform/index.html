@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MyTHra The‑Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero-header">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <nav class="top-nav">
+          <div class="nav-container">
+            <div class="brand">MyTHra The‑Platform</div>
+            <div class="nav-links">
+              <a href="home.html">Anasayfa</a>
+              <a href="hakkinda.html">Hakkında</a>
+              <a href="blog.html">Blog</a>
+              <a href="örnekler.html">Kaynaklar/Araçlar</a>
+              <a href="login.html">Giriş Yap</a>
+              <a href="uygulama.html" class="nav-cta-button">Uygulama Oluştur</a>
+            </div>
+            <button id="dark-mode-toggle" class="toggle" aria-label="Tema değiştir" aria-pressed="false">
+              <span class="i-sun">☀️</span>
+              <span class="i-moon">🌙</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <section class="slider-section">
+        <div class="slider-container">
+          <div class="slider-wrapper">
+            <div class="slide active">
+              <img src="https://images.pexels.com/photos/16129724/pexels-photo-16129724.jpeg" alt="Mobil uygulama geliştirici ekibi">
+              <div class="slide-content">
+                <h2>Mobil Uygulama Geliştirme</h2>
+                <p>Modern teknolojilerle hayalinizdeki uygulamayı oluşturun</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg" alt="Yaratıcı fikir beyin fırtınası">
+              <div class="slide-content">
+                <h2>Geleceğe Hazır Olun</h2>
+                <p>Mobil uygulamalar geleceğin teknolojisidir</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80" alt="Tasarım ve UX prototipleri">
+              <div class="slide-content">
+                <h2>Geliştirme İpuçları</h2>
+                <p>Uzmanlardan öğrenin ve projelerinizi geliştirin</p>
+              </div>
+            </div>
+            <div class="slide">
+              <img src="https://plus.unsplash.com/premium_photo-1674641194949-e154719cdc02?q=80&w=2832&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Kariyer ve ekip başarısı">
+              <div class="slide-content">
+                <h2>Kariyer Fırsatları</h2>
+                <p>Mobil uygulama geliştirme ile kariyerinizi ilerletin</p>
+              </div>
+            </div>
+          </div>
+          <button class="slider-btn prev-btn" aria-label="Önceki slide">❮</button>
+          <button class="slider-btn next-btn" aria-label="Sonraki slide">❯</button>
+          <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+            <span class="dot" data-slide="3"></span>
+          </div>
+        </div>
+      </section>
+
+    <main  class="home-main">
+        <section class="hero reveal" id="overview">
+         <h2 class="overview-title">Her Fikir Artık Bir Uygulama</h2>
+         <p class="section-subtitle">İlham veren örnek videolara göz atın ve kendi uygulama fikrinizi hayata geçirin.</p>
+      </section>
+
+      <section class="idea-section reveal" aria-label="Uygulama örnekleri">
+        <div class="idea-grid">
+          <a class="idea-card food" href="idea.html?type=food">
+            <div class="idea-icon" aria-hidden="true">🍽️</div>
+            <h3>Yemek Sitesi</h3>
+            <p>Lezzetli tarifler ve restoran keşifleri için modern bir yemek uygulaması.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+          <a class="idea-card education" href="idea.html?type=education">
+            <div class="idea-icon" aria-hidden="true">🎓</div>
+            <h3>Eğitim Sitesi</h3>
+            <p>Ders videoları ve interaktif içeriklerle güçlü bir öğrenme deneyimi.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+          <a class="idea-card shopping" href="idea.html?type=shopping">
+            <div class="idea-icon" aria-hidden="true">🛍️</div>
+            <h3>Alışveriş Uygulaması</h3>
+            <p>Kişiselleştirilmiş önerilerle güvenli ve hızlı alışveriş deneyimi.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+          <a class="idea-card blog" href="idea.html?type=blog">
+            <div class="idea-icon" aria-hidden="true">📝</div>
+            <h3>Blog Uygulaması</h3>
+            <p>Yazılar, yorumlar ve etkileşimli içeriklerle topluluk odaklı blog.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+          <a class="idea-card health" href="idea.html?type=health">
+            <div class="idea-icon" aria-hidden="true">🩺</div>
+            <h3>Sağlık Uygulaması</h3>
+            <p>Randevu, hatırlatıcı ve ölçüm takibi ile kişisel sağlık asistanı.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+          <a class="idea-card finance" href="idea.html?type=finance">
+            <div class="idea-icon" aria-hidden="true">💳</div>
+            <h3>Finans Uygulaması</h3>
+            <p>Bütçe, harcama analizi ve güvenli ödeme akışları tek yerde.</p>
+            <span class="idea-link">Videoyu aç</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="feature-section reveal" aria-label="Öne çıkan avantajlar">
+        <div class="section-header">
+          <p class="kicker">Neden tercih edilmeli?</p>
+          <h3>Hızlı, güvenilir ve esnek</h3>
+          <p>Kod tabanınızı büyütmeden fikirlerinizi yayınlayın.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h4>Hızlı geliştirme</h4>
+            <p>Tek kod tabanı ile iOS ve Android’e aynı anda çıkın.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h4>Güvenli mimari</h4>
+            <p>Kimlik doğrulama, rol yönetimi ve güvenli API yapısı.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🧭</div>
+            <h4>Ölçeklenebilir</h4>
+            <p>Bulut tabanlı altyapı ile kullanıcı artışına hazır olun.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section kit-section reveal" aria-label="Hızlı başlangıç kiti">
+        <div class="section-header">
+          <p class="kicker">3 dakikada hazırlanın</p>
+          <h3>Hızlı Başlangıç Kiti</h3>
+          <p>Ekibinize net adımlar verin, ilk sprinti risksiz tamamlayın.</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card kit-card" href="uygulama.html">
+            <div class="feature-icon">🧰</div>
+            <h4>Teknoloji seçimi</h4>
+            <p>React Native veya Flutter için hazır kurulum komutları ve paket listesi.</p>
+            <span class="chip">Başla →</span>
+          </a>
+          <a class="feature-card kit-card" href="örnekler.html">
+            <div class="feature-icon">🎨</div>
+            <h4>Tasarım kit</h4>
+            <p>Figma bileşen kütüphanesi, ikon seti ve renk rehberi ile hızlı prototip.</p>
+            <span class="chip">Kitaplık →</span>
+          </a>
+          <a class="feature-card kit-card" href="idea.html?type=blog">
+            <div class="feature-icon">🔌</div>
+            <h4>API şablonları</h4>
+            <p>Auth, bildirim ve dosya yükleme için Postman koleksiyonu ve mock servisler.</p>
+            <span class="chip">Örnek akış →</span>
+          </a>
+          <a class="feature-card kit-card" href="idea.html?type=education">
+            <div class="feature-icon">✅</div>
+            <h4>Test kontrol listesi</h4>
+            <p>Cihaz matrisi, erişilebilirlik ve offline senaryoları içeren kısa checklist.</p>
+            <span class="chip">Checklist →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="process-section reveal" aria-label="Geliştirme süreci">
+        <div class="section-header">
+          <p class="kicker">Planlı ilerleyin</p>
+          <h3>4 adımda uygulamanız yayınlansın</h3>
+        </div>
+        <div class="process-steps">
+          <div class="process-item">
+            <span class="process-number">1</span>
+            <div>
+              <h4>Analiz</h4>
+              <p>Kullanıcı hikayelerini ve ekran akışlarını netleştirin.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <span class="process-number">2</span>
+            <div>
+              <h4>Tasarım</h4>
+              <p>Figma prototipleri ile erken geri bildirim toplayın.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <span class="process-number">3</span>
+            <div>
+              <h4>Geliştirme</h4>
+              <p>Bileşen tabanlı UI ve güvenli API entegrasyonları kurun.</p>
+            </div>
+          </div>
+          <div class="process-item">
+            <span class="process-number">4</span>
+            <div>
+              <h4>Test & Yayın</h4>
+              <p>Gerçek cihaz testleri sonrası mağaza başvurularını tamamlayın.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section reveal" aria-label="En iyi uygulama pratikleri">
+        <div class="section-header">
+          <p class="kicker">Canlıya çıkmadan önce</p>
+          <h3>En iyi pratikler</h3>
+          <p>Performans, güvenlik ve ölçümlemeyi baştan yerleştirin.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h4>Analitik & olaylar</h4>
+            <p>Kritik akışlar için event şeması oluşturun, App/Play Console ile eşleyin.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h4>Güvenlik kontrolleri</h4>
+            <p>API anahtarlarını gizleyin, SSL pinning ve izin ekranlarını doğrulayın.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h4>Performans</h4>
+            <p>Lazy-load, görsel sıkıştırma ve önbellekleme ile ilk açılışı hızlandırın.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h4>Çapraz ekip uyumu</h4>
+            <p>Backend ve tasarım ekipleriyle release takvimini ve versiyonlamayı eşitleyin.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-section community-section reveal" aria-label="Topluluk ve destek">
+        <div class="section-header">
+          <p class="kicker">Destek alın</p>
+          <h3>Topluluk + mentorluk</h3>
+          <p>Sorularınızı sorun, kod incelemesi isteyin, haftalık ofis saatine katılın.</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card community-card" href="https://discord.com" target="_blank" rel="noopener">
+            <div class="feature-icon">💬</div>
+            <h4>Discord kanalı</h4>
+            <p>Canlı kod eşli çalışmaları, soru-cevap ve topluluk duyuruları.</p>
+            <span class="chip">Discord'u aç →</span>
+          </a>
+          <a class="feature-card community-card" href="hakkinda.html#Bizimle-İletişime-Geçin">
+            <div class="feature-icon">🧑‍🏫</div>
+            <h4>Mentor oturumları</h4>
+            <p>Haftalık 30 dakikalık teknik doğrulama ve yol haritası gözden geçirme.</p>
+            <span class="chip">İletişime geç →</span>
+          </a>
+          <a class="feature-card community-card" href="örnekler.html#Kod-Örnekleri">
+            <div class="feature-icon">📦</div>
+            <h4>Hazır şablonlar</h4>
+            <p>CI/CD, crashlytics ve sürüm notu formatları için indirilebilir örnekler.</p>
+            <span class="chip">Kod örnekleri →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="faq-section reveal" aria-label="Sıkça sorulan sorular">
+        <div class="faq-header">
+          <p class="faq-kicker">Sorularınız mı var?</p>
+          <h3>Sıkça Sorulan Sorular</h3>
+          <p class="faq-desc">Mobil uygulama geliştirme sürecine dair en merak edilen konular.</p>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item">
+            <summary>Hangi teknolojilerle uygulama geliştirmeliyim?</summary>
+            <div class="faq-answer">
+              Flutter ve React Native, tek kod tabanıyla iOS/Android yayınlamanızı sağlar; native ihtiyaçlar için Swift/Kotlin ekleyebilirsiniz.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Uygulamam için tasarıma nasıl başlamalıyım?</summary>
+            <div class="faq-answer">
+              Önce kullanıcı akışlarını çizin, ardından Figma/Sketch ile bileşen tabanlı ekran tasarlayıp erken prototip testleri yapın.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Performansı artırmak için ne yapmalıyım?</summary>
+            <div class="faq-answer">
+              Görselleri optimize edin, önbellekleme uygulayın, gereksiz yeniden renderları azaltın ve ağ isteklerini toplu/yalın hale getirin.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Yayın öncesi minimum kontrol listesi nedir?</summary>
+            <div class="faq-answer">
+              Çökme raporu takibi, analitik kurulumu, gizlilik izinleri, farklı ekran testleri ve çevrimdışı davranış senaryolarını doğrulayın.
+            </div>
+          </details>
+        </div>
+      </section>
+
+    </main>
+    <script src="script.js"></script>
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Bizi Takip Edin</h3>
+          <div class="social-links">
+            <a href="https://twitter.com" target="_blank" class="twitter" title="Twitter">
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+              </svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="facebook" title="Facebook">
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="linkedin" title="LinkedIn">
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="instagram" title="Instagram">
+              <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h3>İletişim</h3>
+          <div class="email-links">
+            <a href="mailto:hylldlz2131@gmail.com">hylldlz2131@gmail.com</a>
+            <a href="mailto:tugbaertan00@gmail.com">tugbaertan00@gmail.com</a>
+            <a href="mailto:islamovmikayil9@gmail.com">islamovmikayil9@gmail.com</a>
+          </div>
+        </div>
+        <div class="copyright">
+          <p style="text-align: center;">© 2025 Mobil Uygulama Geliştirme. Tüm Hakları Saklıdır.</p>
+        </div>
+      </div>
+    </footer>

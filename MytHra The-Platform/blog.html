@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f9;
+      color: #333;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    header {
+      background-color: #4caf50;
+      color: white;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .hamburger {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 30px;
+      height: 20px;
+      z-index: 1001;
+    }
+    .hamburger div {
+      background-color: #fff;
+      height: 4px;
+      width: 100%;
+    }
+    .logo {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 80px;
+      height: auto;
+    }
+    .menu {
+      display: none;
+      flex-direction: column;
+      background-color: #f8f9fa;
+      box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+      padding: 1rem;
+      position: absolute;
+      top: 50px;
+      right: 10px;
+      border: 1px solid #ddd;
+      z-index: 1000;
+    }
+    .menu.active {
+      display: flex;
+    }
+    .menu a {
+      color: #333;
+      text-decoration: none;
+      padding: 0.5rem;
+      display: block;
+    }
+    .menu a:hover {
+      background-color: #e9ecef;
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    .dark-mode header {
+      background-color: #3700b3;
+    }
+    .dark-mode .menu {
+      background-color: #1e1e1e;
+      color: #ffffff;
+    }
+    .dark-mode .menu a {
+      color: #ffffff;
+    }
+    .dark-mode .menu a:hover {
+      background-color: #2d2d2d;
+    }
+    main {
+      padding: 2rem;
+      padding-top: calc(2rem + 80px);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .category-filter {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+      width: 100%;
+    }
+    .category-box {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 15px;
+      padding: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      color: white;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .category-box:hover::before {
+      opacity: 1;
+    }
+    .category-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    .category-box.active {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+    .category-box.yapay-zeka {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .category-box.uygulama-gelistirme {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    .category-box.kripto {
+      background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    }
+    .category-box.mobil-uygulamalar {
+      background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    }
+    .category-box.tum {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .category-box-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .category-box-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .category-box-count {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 0.5rem;
+    }
+    .category-btn {
+      padding: 0.75rem 1.5rem;
+      border: 2px solid #4caf50;
+      background-color: white;
+      color: #4caf50;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: none;
+    }
+    .dark-mode .category-box {
+      box-shadow: 0 4px 15px rgba(187, 134, 252, 0.3);
+    }
+    .dark-mode .category-box:hover,
+    .dark-mode .category-box.active {
+      box-shadow: 0 8px 25px rgba(187, 134, 252, 0.5);
+    }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .blog-card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-left: 4px solid #4caf50;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    .blog-card-content {
+      padding: 0;
+    }
+    .blog-card-category {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background-color: #e3f2fd;
+      color: #1976d2;
+      border-radius: 15px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .blog-card-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    .blog-card-excerpt {
+      color: #666;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .dark-mode .blog-card {
+      background-color: #1e1e1e;
+      border-left-color: #bb86fc;
+    }
+    .dark-mode .blog-card-title {
+      color: #e0e0e0;
+    }
+    .dark-mode .blog-card-excerpt {
+      color: #b0b0b0;
+    }
+    .blog-card-link {
+      display: none;
+    }
+    .dark-mode .blog-card {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+    }
+    .dark-mode .blog-card:hover {
+      box-shadow: 0 8px 16px rgba(187, 134, 252, 0.3);
+    }
+    .dark-mode .blog-card-title {
+      color: #e0e0e0;
+    }
+    .dark-mode .blog-card-excerpt {
+      color: #b0b0b0;
+    }
+    .dark-mode .blog-card-category {
+      background-color: rgba(187, 134, 252, 0.2);
+      color: #bb86fc;
+    }
+    .dark-mode .blog-card-link {
+      color: #bb86fc;
+    }
+    .blog-detail {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .blog-detail-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+    }
+    .blog-detail-title {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+    .blog-detail-category {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background-color: #e3f2fd;
+      color: #1976d2;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .blog-detail-content {
+      line-height: 1.8;
+      color: #555;
+      font-size: 1.1rem;
+      word-wrap: break-word;
+    }
+    .blog-detail-content p {
+      margin-bottom: 1.5rem;
+      margin-top: 0;
+    }
+    .back-button {
+      display: inline-block;
+      margin-bottom: 2rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #4caf50;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      transition: background-color 0.3s ease;
+    }
+    .back-button:hover {
+      background-color: #45a049;
+      color: white;
+    }
+    .dark-mode .blog-detail {
+      background-color: #1e1e1e;
+      border: 1px solid #333;
+    }
+    .dark-mode .blog-detail-title {
+      color: #e0e0e0;
+    }
+    .dark-mode .blog-detail-content {
+      color: #e0e0e0;
+    }
+    .dark-mode .blog-detail-category {
+      background-color: rgba(187, 134, 252, 0.2);
+      color: #bb86fc;
+    }
+    .dark-mode .back-button {
+      background-color: #bb86fc;
+      color: #1e1e1e;
+    }
+    .dark-mode .back-button:hover {
+      background-color: #9c6fdb;
+    }
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 3rem 2rem;
+      margin-top: 3rem;
+      width: 100%;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+    .footer-section {
+      width: 100%;
+      text-align: center;
+    }
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin: 1rem 0;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
+    }
+    .social-links a:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    .social-links a.twitter:hover {
+      background-color: #1DA1F2;
+    }
+    .social-links a.facebook:hover {
+      background-color: #1877F2;
+    }
+    .social-links a.linkedin:hover {
+      background-color: #0077B5;
+    }
+    .social-links a.instagram:hover {
+      background-color: #E4405F;
+    }
+    .email-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .email-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+    .email-links a:hover {
+      color: #03dac6;
+      text-decoration: underline;
+    }
+    .copyright {
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+    }
+    .dark-mode footer {
+      background-color: #1a1a1a;
+      border-top: 2px solid #bb86fc;
+    }
+    .dark-mode .social-links a {
+      background-color: rgba(187, 134, 252, 0.1);
+      border: 1px solid rgba(187, 134, 252, 0.3);
+    }
+    .dark-mode .social-links a:hover {
+      background-color: rgba(187, 134, 252, 0.3);
+      border-color: #bb86fc;
+    }
+    .dark-mode .email-links a:hover {
+      color: #bb86fc;
+    }
+    .dark-mode .copyright {
+      border-top-color: rgba(187, 134, 252, 0.3);
+    }
+  </style>
+</head>
+<body>
+    <header class="hero-header">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <nav class="top-nav">
+          <div class="nav-container">
+            <div class="brand">MyTHra The‑Platform</div>
+            <div class="nav-links">
+              <a href="home.html">Anasayfa</a>
+              <a href="hakkinda.html">Hakkında</a>
+              <a href="blog.html" class="active">Blog</a>
+              <a href="örnekler.html">Kaynaklar/Araçlar</a>
+              <a href="login.html">Giriş Yap</a>
+              <a href="uygulama.html" class="nav-cta-button">Uygulama Oluştur</a>
+            </div>
+            <button id="dark-mode-toggle" class="toggle" aria-label="Tema değiştir" aria-pressed="false">
+              <span class="i-sun">☀️</span>
+              <span class="i-moon">🌙</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </header>
+  <main>
+    <div id="blog-container">
+      
+    </div>
+  </main>
+  
+  <script>
+    const categories = {
+      'tum': 'Tümü',
+      'yapay-zeka': 'Yapay Zeka',
+      'uygulama-gelistirme': 'Uygulama Geliştirme',
+      'kripto': 'Kripto',
+      'mobil-uygulamalar': 'Mobil Uygulamalar'
+    };
+
+    function getCategoryName(category) {
+      return categories[category] || category;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      console.log("DOMContentLoaded çalıştı");
+      const blogContainer = document.getElementById("blog-container");
+      
+      if (!blogContainer) {
+        console.error("blog-container bulunamadı!");
+        return;
+      }
+      
+      console.log("blog-container bulundu:", blogContainer);
+      let currentCategory = 'tum';
+      let allBlogs = [];
+
+      // Embedded blog data - file:// protokolünde de çalışır
+      const embeddedBlogData = [
+        {"id":1,"title":"Mobil Geliştirmenin Geleceği","category":"mobil-uygulamalar","content":"Mobil teknolojiler, son on yılda dijital dönüşümün merkezinde yer almış; bireylerin, kurumların ve toplumların teknolojiyle etkileşim biçimini kökten değiştirmiştir. Akıllı telefonların yaygınlaşmasıyla birlikte mobil uygulamalar yalnızca birer araç olmaktan çıkmış, günlük yaşamın vazgeçilmez bir parçası hâline gelmiştir. Bu hızlı gelişim, mobil geliştirmenin geleceğini de stratejik, çok boyutlu ve sürekli evrilen bir alan hâline getirmektedir. \n \n Mobil geliştirmenin geleceğinde en dikkat çekici eğilimlerden biri, uygulamaların tekil ürünler olmaktan çıkıp kapsamlı dijital ekosistemlerin bir parçası hâline gelmesidir. Uygulamalar artık yalnızca kullanıcıya hizmet sunmakla kalmamakta; giyilebilir teknolojiler, IoT (Nesnelerin İnterneti) cihazları, bulut servisleri ve yapay zekâ sistemleriyle entegre çalışmaktadır.\n\n Bu durum, geliştiricilerden yalnızca mobil platform bilgisi değil, uçtan uca sistem tasarımı ve entegrasyon yetkinliği de beklenmesine yol açmaktadır.Mobil geliştirme, durağan bir teknoloji alanı değil; sürekli değişen, genişleyen ve derinleşen bir ekosistemdir. Yapay zekâ, yeni platformlar, kullanıcı beklentileri ve regülasyonlar, bu alanın geleceğini birlikte şekillendirmektedir. Başarılı mobil çözümler üretmek isteyen bireyler ve kurumlar, yalnızca bugünün ihtiyaçlarına değil, yarının teknolojik ve toplumsal dinamiklerine de hazırlıklı olmak zorundadır. Mobil geliştirmenin geleceği, teknik mükemmeliyet ile stratejik vizyonun birleştiği noktada şekillenecektir.","image":"images/mobil.jpeg","link":"blog.html?post=1"},
+        {"id":2,"title":"Performans İpuçları","category":"mobil-uygulamalar","content":"Dijital dünyada performans, kullanıcı deneyimini doğrudan etkileyen en kritik unsurlardan biridir. Yavaş açılan bir sayfa ya da geciken bir işlem, kullanıcıların üründen hızla uzaklaşmasına neden olabilir. Bu nedenle performans optimizasyonu, yalnızca teknik bir detay değil, aynı zamanda stratejik bir gerekliliktir.\n\n lk adım, gereksiz yüklerden kurtulmaktır. Kullanılmayan kütüphaneler, fazla büyük görseller ve kontrolsüz API çağrıları uygulamanın hızını ciddi şekilde düşürür. Sadeleştirilmiş bir yapı, hem bakım maliyetini azaltır hem de daha hızlı bir deneyim sunar.\n\n Önbellekleme (cache) doğru kullanıldığında performansta büyük fark yaratır. Sık kullanılan verilerin her seferinde sunucudan alınması yerine, tarayıcıda veya uygulama içinde saklanması, yükleme sürelerini gözle görülür biçimde kısaltır. Özellikle statik içeriklerde bu yaklaşım vazgeçilmezdir.\n\n Bir diğer önemli konu ise kullanıcıya neyin ne zaman gösterildiğidir. Tüm içeriği tek seferde yüklemek yerine, ihtiyaç duyulan verileri anlık olarak getirmek (lazy loading), hem performansı artırır hem de algılanan hızı yükseltir. Kullanıcı çoğu zaman uygulamanın ne kadar hızlı açıldığını, ne kadar hızlı “tepki verdiği” ile ölçer.\n\n Son olarak, performansın düzenli olarak ölçülmesi gerekir. Lighthouse, PageSpeed Insights veya benzeri araçlarla yapılan analizler, darboğazları net şekilde ortaya koyar. Ölçülmeyen performans geliştirilemez; bu nedenle optimizasyon süreklilik isteyen bir süreçtir.Küçük dokunuşlar, doğru yaklaşımla bir araya geldiğinde kullanıcı deneyiminde büyük farklar yaratır. Hızlı ve akıcı çalışan bir ürün, kullanıcıların güvenini kazanmanın en etkili yollarından biridir.  ","image":"images/performans.jpeg","link":"blog.html?post=2"},
+        {"id":3,"title":"Kariyer Tavsiyeleri","category":"uygulama-gelistirme","content":"Mobil geliştirme, sürekli değişen teknolojiler ve artan beklentiler nedeniyle dinamik bir kariyer alanıdır. Bu alanda başarılı ve sürdürülebilir bir kariyer inşa etmek, yalnızca kod yazmakla değil; doğru stratejilerle kendini geliştirmekle mümkündür.\n\n Öncelikle sağlam bir temel oluşturmak büyük önem taşır. iOS veya Android tarafında çalışıyor olsanız da, temel programlama prensipleri, veri yapıları ve yazılım mimarileri hakkında güçlü bir bilgiye sahip olmak uzun vadede sizi öne çıkarır. Framework’ler değişir, ancak temel kavramlar kalıcıdır.Tek bir alana sıkışıp kalmak yerine, ekosistemi tanımak kariyer açısından büyük avantaj sağlar. Backend servislerin nasıl çalıştığını anlamak, API tasarımı hakkında fikir sahibi olmak ve temel düzeyde bulut kavramlarına aşina olmak, sizi sadece “mobil geliştirici” değil, daha bütüncül bir yazılımcı hâline getirir.\n\n Kendi projelerinizi üretmek ve sergilemek kariyerinizde fark yaratır. Kişisel uygulamalar, açık kaynak katkıları veya küçük yan projeler, hem öğrenme sürecinizi hızlandırır hem de iş görüşmelerinde sizi somut örneklerle öne çıkarır. Yapılan iş, anlatılan işten her zaman daha etkilidir.Teknik becerilerin yanı sıra iletişim ve problem çözme yetenekleri de kritik öneme sahiptir. Mobil geliştiriciler çoğu zaman tasarımcılar, ürün yöneticileri ve backend ekipleriyle birlikte çalışır. Teknik bilgiyi anlaşılır şekilde aktarabilmek, profesyonel hayatta ciddi bir fark yaratır.\n\n Son olarak, sürekli öğrenmeyi bir alışkanlık hâline getirmek gerekir. Mobil teknolojiler hızla evrilir; yeni kütüphaneler, araçlar ve yaklaşımlar düzenli olarak ortaya çıkar. Güncel kalabilen, öğrenmeye açık ve değişime uyum sağlayabilen geliştiriciler, kariyerlerinde her zaman bir adım önde olur.Mobil geliştirme kariyeri, doğru yönlendirme ve istikrarlı bir çabayla hem tatmin edici hem de uzun soluklu bir yolculuğa dönüşebilir.","image":"images/kariye.jpeg","link":"blog.html?post=3"},
+        {"id":4,"title":"Yapay Zeka ile Mobil Uygulama Geliştirme","category":"yapay-zeka","content":"Mobil uygulamalar artık yalnızca belirli görevleri yerine getiren araçlar olmaktan çıktı. Yapay zekâ sayesinde uygulamalar, kullanıcı davranışlarını anlayan, öğrenen ve zamanla daha iyi hâle gelen sistemlere dönüştü. Bu dönüşüm, mobil geliştirmenin sınırlarını önemli ölçüde genişletiyor.\n\n Kullanıcıya özel içerik sunma yeteneği, yapay zekânın mobil uygulamalardaki en güçlü etkilerinden biridir. Öneri sistemleri, kişiselleştirilmiş bildirimler ve akıllı arama mekanizmaları, kullanıcıların uygulamayla kurduğu bağı güçlendirir. Aynı uygulamayı kullanan iki kişi, tamamen farklı deneyimler yaşayabilir.\n\n Yapay zekâ yalnızca kullanıcı tarafında değil, arka planda da büyük avantajlar sağlar. Görüntü tanıma, ses işleme, doğal dil analizi gibi yetenekler; sağlık, finans, eğitim ve e-ticaret gibi birçok sektörde mobil uygulamaların değerini artırır. Bulut tabanlı AI servisleri sayesinde bu teknolojilere erişim artık çok daha kolaydır.\n\nMobil geliştiriciler için yapay zekâ, öğrenilmesi gereken karmaşık bir alan gibi görünse de küçük adımlarla büyük etkiler yaratmak mümkündür. Hazır modeller, SDK’lar ve API’ler sayesinde ileri seviye matematik bilgisi olmadan bile akıllı özellikler geliştirilebilir. Önemli olan, yapay zekâyı gerçekten ihtiyaç duyulan noktalarda kullanabilmektir. ","image":"images/chatgpt.jpeg","link":"blog.html?post=4"},
+        {"id":5,"title":"ChatGPT ve Mobil Uygulamalar","category":"yapay-zeka","content":"Kullanıcıların mobil uygulamalardan beklentisi giderek daha doğal ve hızlı bir iletişime doğru evriliyor. ChatGPT gibi büyük dil modelleri, bu beklentiyi karşılayan yeni bir etkileşim katmanı sunuyor. Metin tabanlı sohbetler artık sadece destek hatları değil, uygulamanın merkezinde yer alabiliyor.\n\n ChatGPT entegrasyonu, mobil uygulamalara insan benzeri bir iletişim yeteneği kazandırır. Kullanıcı sorularına anında yanıt verebilen, rehberlik sunan veya içerik üretebilen uygulamalar, klasik menü yapılarının ötesine geçer. Bu durum özellikle müşteri destek, eğitim ve üretkenlik uygulamalarında büyük fark yaratır.\n\n Geliştirici açısından bakıldığında ChatGPT, yalnızca kullanıcıya sunulan bir özellik değildir. Kod açıklamaları, hata ayıklama, içerik taslakları ve hatta kullanıcı geri bildirimlerinin analizi gibi alanlarda da destekleyici bir rol üstlenebilir. Mobil geliştirme süreci daha hızlı ve verimli hâle gelir.\n\nElbette bu gücün beraberinde getirdiği sorumluluklar da vardır. Veri gizliliği, doğru yönlendirme ve kullanıcıya sunulan cevapların kontrolü dikkatle ele alınmalıdır. Doğru kurgulanmış bir ChatGPT entegrasyonu, kullanıcı güvenini zedelemeden uygulamaya değer katar.\n\nChatGPT ile güçlendirilmiş mobil uygulamalar, kullanıcıyla konuşan, anlayan ve yanıtlayan bir yapıya kavuşur. Bu da mobil deneyimi daha doğal, daha akıcı ve daha etkileyici hâle getirir.","image":"images/chatgpt.avif","link":"blog.html?post=5"},
+        {"id":6,"title":"Flutter ile Cross-Platform Geliştirme","category":"uygulama-gelistirme","content":"Flutter, mobil geliştirme dünyasında hız ve tutarlılık arayan ekipler için güçlü bir seçenek olarak öne çıkıyor. Google tarafından geliştirilen bu framework, tek bir kod tabanı ile birden fazla platformda aynı görsel ve davranışsal deneyimi sunmayı hedefler. Bu yaklaşım, özellikle ürünün ilk aşamalarında önemli bir avantaj sağlar.\n\n Flutter’ın en dikkat çekici yönlerinden biri, kendi render motoruna sahip olmasıdır. Arayüzler doğrudan Flutter tarafından çizildiği için platform farklılıkları minimuma iner. Bu durum, tasarımın Android ve iOS’ta birebir aynı görünmesini isteyen ekipler için önemli bir artıdır.\n\n Geliştirme sürecinde “hot reload” özelliği, deneme–yanılma süresini ciddi ölçüde kısaltır. Yapılan değişikliklerin anında ekrana yansıması, geliştiricinin üretkenliğini artırırken tasarımcı–geliştirici iş birliğini de kolaylaştırır. Performans tarafında ise Flutter, native uygulamalara oldukça yakın sonuçlar sunar.\n\n Flutter ile cross-platform geliştirme, yalnızca maliyet ve zaman avantajı değil, aynı zamanda sürdürülebilir bir mimari yaklaşım da sunar. Tek bir kod tabanı üzerinden ilerlemek, uzun vadede bakım süreçlerini daha yönetilebilir hâle getirir.","image":"images/kariyer.jpg","link":"blog.html?post=6"},
+        {"id":7,"title":"React Native ile Modern Mobil Uygulamalar","category":"uygulama-gelistirme","content":"React Native, web geliştirme dünyasından gelen ekipler için mobil uygulama geliştirmeyi daha erişilebilir kılan bir yaklaşım sunar. JavaScript ve React ekosisteminin gücünü arkasına alan bu teknoloji, modern mobil uygulamaların hızlı şekilde hayata geçirilmesini mümkün kılar.\n\nReact Native’in temel felsefesi, mobil arayüzleri native bileşenler üzerinden oluşturmaktır. Bu sayede uygulamalar, platformun kendi davranışlarını ve performans özelliklerini doğal şekilde yansıtır. Kullanıcı açısından bakıldığında deneyim, klasik native uygulamalardan ayırt edilmesi zor bir seviyeye ulaşır.\n\n Bileşen tabanlı yapı, kodun okunabilirliğini ve yeniden kullanılabilirliğini artırır. Aynı mantığın farklı ekranlarda veya projelerde tekrar kullanılabilmesi, ekiplerin daha hızlı hareket etmesini sağlar. Geniş açık kaynak ekosistemi ise karşılaşılan sorunlara çözüm bulmayı kolaylaştırır.\n\nReact Native, modern mobil uygulama geliştirmede esneklik sunan bir araçtır. Web ve mobil dünyası arasında köprü kurarak, farklı platformlar için ayrı ekipler kurma ihtiyacını azaltır. Bu yaklaşım, özellikle hızlı ölçeklenmek isteyen ürünler için güçlü bir avantajdır.","image":"images/react.avif","link":"blog.html?post=7"},
+        {"id":8,"title":"Kripto Para ve Blockchain Teknolojisi","category":"kripto","content":"Kripto paralar, geleneksel finans sistemine alternatif olarak ortaya çıkmış olsa da bugün çok daha geniş bir etki alanına sahiptir. Sadece bir yatırım aracı değil, aynı zamanda merkeziyetsiz bir ekonomik yapının temel bileşeni olarak görülmektedir. Bu yapının arkasındaki asıl güç ise blockchain teknolojisidir.\n\n Blockchain, verilerin tek bir merkezde değil, dağıtık bir ağ üzerinde tutulmasını sağlar. Yapılan her işlem şeffaf, doğrulanabilir ve değiştirilemez şekilde kaydedilir. Bu özellikler, güven unsurunu bir kuruma değil, doğrudan teknolojiye dayandırır. Finans, lojistik, sağlık ve hatta dijital kimlik sistemleri gibi birçok alanda blockchain tabanlı çözümler geliştirilmektedir.\n\nKripto para ve blockchain teknolojisinin etkisi yalnızca teknik düzeyde kalmaz; ekonomik ve toplumsal yapıları da dönüştürme potansiyeline sahiptir. Aracı kurumlara duyulan ihtiyacın azalması, sınır ötesi işlemlerin kolaylaşması ve bireylerin kendi varlıkları üzerinde tam kontrol sahibi olması, bu teknolojinin sunduğu en önemli değişimler arasında yer alır. Aynı zamanda akıllı kontratlar sayesinde güvene dayalı anlaşmalar, insan müdahalesine gerek kalmadan otomatik olarak yürütülebilir. Bu durum, işlem maliyetlerini düşürürken hata payını da minimize eder. Blockchain’in yaygınlaşmasıyla birlikte, dijital dünyada güven kavramı yeniden tanımlanmakta ve daha şeffaf bir yapı inşa edilmektedir.","image":"images/kripto.jpeg","link":"blog.html?post=8"},
+        {"id":9,"title":"Kripto Cüzdan Uygulamaları","category":"kripto","content":"Kripto cüzdan uygulamaları, kullanıcıların dijital varlıklarını sakladığı basit araçlar gibi görünse de aslında kripto ekosisteminin en kritik bileşenlerinden biridir. Bir cüzdan, kullanıcının blockchain ağıyla kurduğu doğrudan bağlantı noktasıdır ve bu nedenle hem teknik hem de güvenlik açısından büyük önem taşır.\n\n Bu uygulamalar; varlık saklama, transfer yapma, token takibi ve bazen staking gibi ek özellikler sunar. Donanım cüzdanları, mobil cüzdanlar ve web tabanlı çözümler farklı ihtiyaçlara hitap eder. Kullanıcı, özel anahtarların kontrolünü elinde tuttuğu sürece varlıklarının gerçek sahibidir. Bu yaklaşım, merkezi platformlara duyulan bağımlılığı azaltır.\n\n Kripto cüzdan uygulamalarının gelişimi, kullanıcı deneyimini merkeze alan bir dönüşüm sürecinden geçmektedir. Eskiden yalnızca teknik bilgiye sahip kullanıcıların rahatça kullanabildiği bu uygulamalar, artık daha sade arayüzler, çoklu ağ desteği ve entegre servislerle geniş kitlelere hitap etmektedir. NFT yönetimi, merkeziyetsiz uygulamalara (dApp) doğrudan erişim ve anlık piyasa verileri gibi özellikler, modern cüzdanların standart parçaları hâline gelmiştir. Güvenlik tarafında ise biyometrik doğrulama, çoklu imza ve yedekleme çözümleri ön plana çıkar. Bu gelişmeler, kripto cüzdanlarını yalnızca bir saklama aracı olmaktan çıkarıp, dijital finansın merkezine yerleştirmektedir.","image":"images/kriptocüzdan.jpeg","link":"blog.html?post=9"},
+        {"id":10,"title":"iOS Uygulama Geliştirme Temelleri","category":"mobil-uygulamalar","content":"iOS uygulama geliştirme, Apple’ın sunduğu kapalı ama son derece tutarlı ekosistem içinde ilerler. Bu yapı, geliştiricilere belirli standartlar sunarken aynı zamanda yüksek kaliteli uygulamalar üretme konusunda güçlü bir zemin hazırlar. iPhone ve iPad kullanıcılarının beklentileri, bu standartların doğal bir sonucudur.\n\n Swift programlama dili, iOS geliştirmenin merkezinde yer alır. Okunabilir, güvenli ve performans odaklı yapısı sayesinde hem yeni başlayanlar hem de deneyimli geliştiriciler için ideal bir dildir. Xcode ve Interface Builder gibi araçlar, geliştirme sürecini görsel ve pratik hâle getirir.\n\n iOS tarafında dikkat çeken bir diğer unsur, kullanıcı deneyimine verilen önemdir. Animasyonlar, dokunma tepkileri ve sistem bileşenleri, belirli kurallar çerçevesinde tutarlı şekilde çalışır. Bu da geliştiricinin, teknik detaylardan çok kullanıcıya değer katan çözümlere odaklanmasını sağlar. iOS uygulama geliştirme temellerini kavramak, uzun vadede daha sürdürülebilir ve kaliteli projelerin önünü açar.","image":"images/ios.jpeg","link":"blog.html?post=10"},
+        {"id":11,"title":"Android Uygulama Geliştirme Rehberi","category":"mobil-uygulamalar","content":"Android uygulama geliştirme, farklı cihazlar, ekran boyutları ve donanım çeşitliliği ile şekillenen dinamik bir alandır. Bu çeşitlilik, geliştiricilere büyük bir özgürlük sunarken aynı zamanda daha fazla sorumluluk da yükler. Android’in açık yapısı, yaratıcılığı teşvik eden bir ortam oluşturur.\n\nKotlin, modern Android geliştirmenin temel taşı hâline gelmiştir. Daha az kodla daha güvenli ve okunabilir uygulamalar geliştirmeyi mümkün kılan bu dil, Java ile tam uyumludur. Android Studio, güçlü araçları ve analiz özellikleriyle geliştirme sürecini destekler.\n\nAndroid tarafında uygulama mimarisi ve performans yönetimi büyük önem taşır. Farklı cihazlarda tutarlı bir deneyim sunmak için kaynak yönetimi, yaşam döngüsü kontrolü ve arka plan işlemleri dikkatle ele alınmalıdır. Bu rehber niteliğindeki yaklaşım, Android geliştiricilerin hem esnek hem de ölçeklenebilir uygulamalar üretmesine yardımcı olur.","image":"images/android.jpeg","link":"blog.html?post=11"},
+        {"id":12,"title":"Makine Öğrenmesi ve Mobil Uygulamalar","category":"yapay-zeka","content":"Mobil uygulamalar uzun süredir hayatımızda, ancak onları gerçekten “akıllı” hâle getiren unsur makine öğrenmesidir. Kullanıcı davranışlarını analiz edebilen, alışkanlıklara göre şekillenen ve zamanla kendini geliştiren uygulamalar, mobil deneyimi statik bir yapıdan dinamik bir yapıya taşır.\n\nMakine öğrenmesi sayesinde mobil uygulamalar; öneriler sunabilir, anormallikleri tespit edebilir ve kullanıcıya özel çözümler üretebilir. Bir müzik uygulamasının zevkleri öğrenmesi, bir finans uygulamasının harcama alışkanlıklarını analiz etmesi ya da bir sağlık uygulamasının riskli durumları önceden fark etmesi bu yaklaşımın doğal sonuçlarıdır.\n\nMobil cihazların işlem gücünün artması ve bulut tabanlı ML servislerinin yaygınlaşması, bu teknolojiyi daha erişilebilir kılmıştır. Geliştiriciler artık sıfırdan model eğitmek zorunda kalmadan, hazır kütüphaneler ve API’ler aracılığıyla makine öğrenmesini uygulamalarına entegre edebilmektedir. Bu da yenilikçi fikirlerin çok daha hızlı hayata geçirilmesini sağlar.\n\nMakine öğrenmesi ile güçlendirilmiş mobil uygulamalar, kullanıcıyla kurulan ilişkiyi derinleştirir. Uygulama, sadece verilen komutları yerine getiren bir araç olmaktan çıkar; kullanıcıyı anlayan ve ona uyum sağlayan bir asistana dönüşür.","image":"images/makine.avif","link":"blog.html?post=12"},
+        {"id":13,"title":"Yapay Zeka Yüz Algılama ve Video Filigran Temizleyicilerinin Gücünü Ortaya Çıkarmak: Derin Bir Dalış","category":"yapay-zeka","content":"Yapay zekâ, görsel veriyi anlama konusunda insan algısına her geçen gün daha da yaklaşmaktadır. Yüz algılama ve video filigran temizleme teknolojileri, bu ilerlemenin en dikkat çekici örnekleri arasında yer alır. Görüntülerin sadece piksellerden ibaret olmadığı, anlam taşıyan veri kümeleri olduğu bu noktada net biçimde ortaya çıkar.\n\nYüz algılama sistemleri, bir görüntü ya da videodaki yüzleri tespit etmekle kalmaz; mimik, konum, hareket ve hatta duygu analizi yapabilecek seviyeye ulaşmıştır. Güvenlik sistemlerinden sosyal medya filtrelerine, kimlik doğrulamadan fotoğraf düzenleme uygulamalarına kadar geniş bir kullanım alanı bulunmaktadır. Bu teknoloji, gerçek zamanlı çalışabilme yeteneği sayesinde özellikle video tabanlı uygulamalarda kritik bir rol oynar.\n\nVideo filigran temizleyiciler ise yapay zekânın daha karmaşık bir problem çözme yeteneğini gözler önüne serer. Filigranı yalnızca silmek yeterli değildir; arka plandaki görüntünün doğal biçimde yeniden oluşturulması gerekir. Derin öğrenme modelleri, çevresel dokuyu analiz ederek eksik alanları tahmin eder ve görsel bütünlüğü korur. Bu süreç, insan müdahalesi olmadan yüksek doğrulukla gerçekleştirilebilir.\n\nBu teknolojilerin gücü, etik ve hukuki sorumlulukları da beraberinde getirir. Görsel manipülasyonun bu denli ileri seviyeye ulaşması, kullanım amacının doğru belirlenmesini zorunlu kılar. Doğru ellerde kullanıldığında yapay zekâ; medya, güvenlik ve üretkenlik alanlarında büyük bir potansiyel sunar. Yüz algılama ve video işleme teknolojileri, yapay zekânın yalnızca geleceğini değil, bugünün dijital dünyasını da yeniden şekillendirmektedir.","image":"images/fili.avif","link":"blog.html?post=13"}
+      ];
+
+      // URL'den blog ID'sini kontrol et
+      const urlParams = new URLSearchParams(window.location.search);
+      const blogId = urlParams.get("post");
+
+      if (blogId) {
+        // Tekil blog gösterimi - embedded data kullan
+        const blog = embeddedBlogData.find(b => b.id === parseInt(blogId));
+        console.log("Blog ID:", blogId);
+        console.log("Bulunan blog:", blog);
+        if (blog) {
+          console.log("Blog içeriği:", blog.content ? blog.content.substring(0, 100) + "..." : "İçerik yok");
+          // İçeriği paragraflara böl ve formatla
+          const formatContent = (content) => {
+            if (!content) return '<p>İçerik bulunamadı.</p>';
+            // İçeriği paragraflara böl
+            const paragraphs = content
+              .split(/\n\s*\n/) // Çift satır sonları ile paragrafları ayır
+              .map(para => para.trim())
+              .filter(para => para.length > 0);
+            
+            // Eğer paragraf yoksa, tüm içeriği tek paragraf olarak göster
+            if (paragraphs.length === 0) {
+              return `<p>${content.replace(/\n/g, '<br>')}</p>`;
+            }
+            
+            // Her paragrafı <p> etiketi ile sar
+            return paragraphs
+              .map(para => {
+                // Tek satır sonlarını <br> ile değiştir
+                const formatted = para.replace(/\n/g, '<br>');
+                return `<p>${formatted}</p>`;
+              })
+              .join('');
+          };
+          
+          blogContainer.innerHTML = `
+            <a href="blog.html" class="back-button">← Geri Dön</a>
+            <div class="blog-detail">
+              <span class="blog-detail-category">${getCategoryName(blog.category)}</span>
+              <h1 class="blog-detail-title">${blog.title}</h1>
+              <img src="${blog.image}" alt="${blog.title}" class="blog-detail-image" onerror="this.style.display='none'">
+              <div class="blog-detail-content">${formatContent(blog.content)}</div>
+            </div>
+          `;
+        } else {
+          blogContainer.innerHTML = "<p>Blog bulunamadı.</p>";
+        }
+        return;
+      }
+  
+      // Kategori kutularını render et
+      function renderCategoryButtons(category = 'tum') {
+        const categoryIcons = {
+          'tum': '📚',
+          'yapay-zeka': '🤖',
+          'uygulama-gelistirme': '💻',
+          'kripto': '₿',
+          'mobil-uygulamalar': '📱'
+        };
+
+        const categoryDescriptions = {
+          'tum': 'Tüm blog yazıları',
+          'yapay-zeka': 'Yapay zeka ve makine öğrenmesi',
+          'uygulama-gelistirme': 'Uygulama geliştirme teknikleri',
+          'kripto': 'Kripto para ve blockchain',
+          'mobil-uygulamalar': 'Mobil uygulama geliştirme'
+        };
+
+        // Her kategori için blog sayısını hesapla
+        const getCategoryCount = (cat) => {
+          if (!allBlogs || allBlogs.length === 0) return 0;
+          if (cat === 'tum') return allBlogs.length;
+          return allBlogs.filter(blog => blog.category === cat).length;
+        };
+
+        const categoryBoxes = Object.keys(categories).map(cat => {
+          const count = getCategoryCount(cat);
+          return `
+            <div class="category-box ${cat} ${cat === category ? 'active' : ''}" 
+                 data-category="${cat}">
+              <div class="category-box-icon">${categoryIcons[cat] || '📄'}</div>
+              <div class="category-box-title">${categories[cat]}</div>
+              <div class="category-box-count">${count} yazı</div>
+            </div>
+          `;
+        }).join('');
+
+        // Eski kategori filter div'ini temizle
+        let categoryFilterDiv = document.querySelector('.category-filter');
+        if (categoryFilterDiv) {
+          categoryFilterDiv.remove();
+        }
+        
+        // Yeni kategori filter div'i oluştur
+        categoryFilterDiv = document.createElement('div');
+        categoryFilterDiv.className = 'category-filter';
+        categoryFilterDiv.innerHTML = categoryBoxes;
+        blogContainer.insertBefore(categoryFilterDiv, blogContainer.firstChild);
+
+        // Kategori kutularına event listener ekle
+        document.querySelectorAll('.category-box').forEach(box => {
+          box.removeEventListener('click', handleCategoryClick);
+          box.addEventListener('click', handleCategoryClick);
+        });
+      }
+
+      // Kategori tıklama handler'ı
+      function handleCategoryClick() {
+        currentCategory = this.dataset.category;
+        renderCategoryButtons(currentCategory);
+        renderBlogs(currentCategory);
+        // Sayfayı blog grid'e kaydır
+        const blogGrid = document.querySelector('.blog-grid');
+        if (blogGrid) {
+          blogGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      // Kategori filtresi ve blog listesi
+      function renderBlogs(category = 'tum') {
+        // allBlogs henüz yüklenmemişse bekle
+        if (!allBlogs || allBlogs.length === 0) {
+          return;
+        }
+
+        const filteredBlogs = category === 'tum' 
+          ? allBlogs 
+          : allBlogs.filter(blog => blog.category === category);
+
+        // Eski blog grid ve no-posts div'lerini temizle
+        let blogGridDiv = document.querySelector('.blog-grid');
+        let noPostsDiv = document.querySelector('.no-posts');
+        
+        if (blogGridDiv) {
+          blogGridDiv.remove();
+        }
+        if (noPostsDiv) {
+          noPostsDiv.remove();
+        }
+
+        if (filteredBlogs.length === 0) {
+          noPostsDiv = document.createElement('div');
+          noPostsDiv.className = 'no-posts';
+          noPostsDiv.textContent = 'Bu kategoride henüz blog yazısı bulunmamaktadır.';
+          blogContainer.appendChild(noPostsDiv);
+          return;
+        }
+
+        const blogCards = filteredBlogs.map(blog => `
+          <div class="blog-card" onclick="window.location.href='blog.html?post=${blog.id}'">
+            <div class="blog-card-content">
+              <span class="blog-card-category">${getCategoryName(blog.category)}</span>
+              <h3 class="blog-card-title">${blog.title}</h3>
+              <p class="blog-card-excerpt">${blog.content.substring(0, 200)}...</p>
+            </div>
+          </div>
+        `).join('');
+
+        blogGridDiv = document.createElement('div');
+        blogGridDiv.className = 'blog-grid';
+        blogGridDiv.innerHTML = blogCards;
+        blogContainer.appendChild(blogGridDiv);
+      }
+
+      // Blog verilerini yükle - embedded data kullan
+      const loadBlogs = () => {
+        console.log("loadBlogs çağrıldı");
+        // Embedded data'yı direkt kullan
+        allBlogs = embeddedBlogData;
+        
+        console.log("Yüklenen blog sayısı:", allBlogs ? allBlogs.length : 0);
+        console.log("allBlogs:", allBlogs);
+        
+        // Veriler yüklendikten sonra kategori kutularını ve blogları render et
+        if (allBlogs && allBlogs.length > 0) {
+          console.log("Kategori butonları ve bloglar render ediliyor...");
+          renderCategoryButtons(currentCategory);
+          renderBlogs(currentCategory);
+        } else {
+          console.error("Blog verisi yok!");
+          let errorDiv = document.createElement('div');
+          errorDiv.className = 'no-posts';
+          errorDiv.textContent = 'Blog yazısı bulunamadı.';
+          blogContainer.appendChild(errorDiv);
+        }
+      };
+
+      // Sayfa yüklendiğinde blogları yükle
+      console.log("loadBlogs çağrılıyor...");
+      
+      // Kısa bir gecikme ile yükle (DOM'un tamamen hazır olması için)
+      setTimeout(() => {
+        loadBlogs();
+      }, 100);
+    });
+  
+  </script>
+  <script src="script.js"></script>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Bizi Takip Edin</h3>
+        <div class="social-links">
+          <a href="https://twitter.com" target="_blank" class="twitter" title="Twitter">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+            </svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" class="facebook" title="Facebook">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+            </svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="linkedin" title="LinkedIn">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/>
+              <circle cx="4" cy="4" r="2"/>
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" class="instagram" title="Instagram">
+            <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <div class="email-links">
+          <a href="mailto:hylldlz2131@gmail.com">hylldlz2131@gmail.com</a>
+          <a href="mailto:tugbaertan00@gmail.com">tugbaertan00@gmail.com</a>
+          <a href="mailto:islamovmikayil9@gmail.com">islamovmikayil9@gmail.com</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <p style = 'text-align: center;'>© 2025 Mobil Uygulama Geliştirme. Tüm Hakları Saklıdır.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
